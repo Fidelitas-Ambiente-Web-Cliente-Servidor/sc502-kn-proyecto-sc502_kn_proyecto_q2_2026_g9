@@ -1,0 +1,353 @@
+/*==========================
+      DASHBOARD PAWMATCH
+==========================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+    color:#333;
+}
+
+/*==========================
+      CONTENEDOR
+==========================*/
+
+.dashboard{
+    display:flex;
+    min-height:100vh;
+}
+
+/*==========================
+      SIDEBAR
+==========================*/
+
+.sidebar{
+
+    width:260px;
+    background:#2E8B57;
+    color:#fff;
+    padding:30px 20px;
+
+}
+
+.sidebar h2{
+
+    text-align:center;
+    margin-bottom:40px;
+    font-size:28px;
+
+}
+
+.sidebar ul{
+
+    list-style:none;
+
+}
+
+.sidebar ul li{
+
+    margin:18px 0;
+
+}
+
+.sidebar ul li a{
+
+    display:block;
+    color:#fff;
+    text-decoration:none;
+    padding:12px 15px;
+    border-radius:10px;
+    transition:.3s;
+
+}
+
+.sidebar ul li a:hover{
+
+    background:rgba(255,255,255,.2);
+
+}
+
+.sidebar ul li a i{
+
+    width:25px;
+
+}
+
+/*==========================
+      CONTENIDO
+==========================*/
+
+.main{
+
+    flex:1;
+    padding:35px;
+
+}
+
+.main h1{
+
+    color:#2E8B57;
+    margin-bottom:30px;
+
+}
+
+/*==========================
+      TARJETAS
+==========================*/
+
+.cards{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    margin-bottom:40px;
+
+}
+
+.card{
+
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.card h3{
+
+    color:#666;
+    margin-bottom:15px;
+
+}
+
+.card h2{
+
+    color:#2E8B57;
+    font-size:36px;
+    margin-bottom:10px;
+
+}
+
+.card i{
+
+    font-size:45px;
+    color:#2E8B57;
+
+}
+
+/*==========================
+      BOTONES
+==========================*/
+
+.botones{
+
+    display:flex;
+    gap:15px;
+    margin-bottom:35px;
+
+}
+
+.btn{
+
+    background:#2E8B57;
+    color:#fff;
+    border:none;
+    padding:12px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:15px;
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    background:#226843;
+
+}
+
+/*==========================
+      TABLA
+==========================*/
+
+.tabla{
+
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+thead{
+
+    background:#2E8B57;
+    color:#fff;
+
+}
+
+th{
+
+    padding:18px;
+    text-align:left;
+
+}
+
+td{
+
+    padding:16px;
+    border-bottom:1px solid #eee;
+
+}
+
+tbody tr:hover{
+
+    background:#f4f4f4;
+
+}
+
+/*==========================
+      ESTADOS
+==========================*/
+
+.estado{
+
+    padding:8px 15px;
+    border-radius:20px;
+    color:#fff;
+    font-size:13px;
+    font-weight:bold;
+
+}
+
+.perdida{
+
+    background:#e53935;
+
+}
+
+.encontrada{
+
+    background:#1e88e5;
+
+}
+
+.adopcion{
+
+    background:#43a047;
+
+}
+
+/*==========================
+      BUSCADOR
+==========================*/
+
+.buscador{
+
+    margin-bottom:25px;
+
+}
+
+.buscador input{
+
+    width:100%;
+    padding:15px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    font-size:16px;
+    outline:none;
+
+}
+
+.buscador input:focus{
+
+    border-color:#2E8B57;
+
+}
+
+/*==========================
+      RESPONSIVE
+==========================*/
+
+@media(max-width:900px){
+
+.dashboard{
+
+    flex-direction:column;
+
+}
+
+.sidebar{
+
+    width:100%;
+
+}
+
+.botones{
+
+    flex-direction:column;
+
+}
+
+.cards{
+
+    grid-template-columns:1fr 1fr;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.main{
+
+    padding:20px;
+
+}
+
+.cards{
+
+    grid-template-columns:1fr;
+
+}
+
+table{
+
+    font-size:13px;
+
+}
+
+th,
+td{
+
+    padding:10px;
+
+}
+
+.sidebar h2{
+
+    font-size:24px;
+
+}
+
+}
