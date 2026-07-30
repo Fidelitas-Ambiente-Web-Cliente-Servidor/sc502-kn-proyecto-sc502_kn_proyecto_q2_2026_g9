@@ -1,3 +1,14 @@
+<?php
+
+include("config/verificar_sesion.php");
+
+if ($_SESSION["tipo_usuario"] != "administrador") {
+    header("Location: dashboard.php");
+    exit();
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -27,6 +38,11 @@
             <i class="fa-solid fa-paw"></i>
             PawMatch
         </h2>
+
+        <p style="text-align:center;margin-bottom:25px;">
+            <strong><?php echo $_SESSION["nombre"]; ?></strong><br>
+            <?php echo ucfirst($_SESSION["tipo_usuario"]); ?>
+        </p>
 
         <ul>
 
@@ -87,7 +103,7 @@
             </li>
 
             <li>
-                <a href="index.php">
+                <a href="logout.php">
                     <i class="fa-solid fa-right-from-bracket"></i>
                     Cerrar Sesión
                 </a>
@@ -102,8 +118,6 @@
     <main class="main">
 
         <h1>Panel Administrativo</h1>
-
-        <!-- ESTADISTICAS -->
 
         <section class="cards">
 
@@ -149,8 +163,6 @@
 
         </section>
 
-        <!-- BOTONES -->
-
         <div class="botones">
 
             <button class="btn" id="btnUsuario">
@@ -167,8 +179,6 @@
 
         </div>
 
-        <!-- BUSCADOR -->
-
         <div class="buscador">
 
             <input
@@ -177,8 +187,6 @@
                 placeholder="Buscar usuario o mascota...">
 
         </div>
-
-        <!-- TABLA -->
 
         <section class="tabla">
 

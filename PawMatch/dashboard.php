@@ -1,3 +1,9 @@
+<?php
+
+include("config/verificar_sesion.php");
+
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -11,7 +17,7 @@
     <link rel="stylesheet" href="css/dashboard.css">
 
     <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
 </head>
 
@@ -19,185 +25,296 @@
 
 <div class="dashboard">
 
-    <!-- SIDEBAR -->
-
     <aside class="sidebar">
 
         <h2>
+
             <i class="fa-solid fa-paw"></i>
+
             PawMatch
+
         </h2>
+
+        <p style="text-align:center;margin-bottom:25px;">
+
+            <strong><?php echo $_SESSION["nombre"]; ?></strong>
+
+            <br>
+
+            <?php echo ucfirst($_SESSION["tipo_usuario"]); ?>
+
+        </p>
 
         <ul>
 
             <li>
+
                 <a href="dashboard.php" class="activo">
+
                     <i class="fa-solid fa-house"></i>
+
                     Dashboard
+
                 </a>
+
             </li>
 
+            <?php if($_SESSION["tipo_usuario"]=="administrador"){ ?>
+
             <li>
+
                 <a href="perdidas.php">
+
                     <i class="fa-solid fa-triangle-exclamation"></i>
+
                     Perdidas
+
                 </a>
+
             </li>
 
             <li>
+
                 <a href="encontradas.php">
+
                     <i class="fa-solid fa-location-dot"></i>
+
                     Encontradas
+
                 </a>
+
             </li>
 
+            <?php } ?>
+
             <li>
+
                 <a href="adopciones.php">
+
                     <i class="fa-solid fa-heart"></i>
+
                     Adopciones
+
                 </a>
+
             </li>
 
             <li>
+
                 <a href="compatibilidad.php">
+
                     <i class="fa-solid fa-handshake"></i>
+
                     Compatibilidad
+
                 </a>
+
             </li>
 
             <li>
+
                 <a href="historia.php">
+
                     <i class="fa-solid fa-clock-rotate-left"></i>
+
                     Historial
+
                 </a>
+
             </li>
 
             <li>
+
                 <a href="perfil.php">
+
                     <i class="fa-solid fa-user"></i>
+
                     Perfil
+
                 </a>
+
             </li>
 
+            <?php if($_SESSION["tipo_usuario"]=="administrador"){ ?>
+
             <li>
+
                 <a href="admin.php">
+
                     <i class="fa-solid fa-user-shield"></i>
+
                     Administración
+
                 </a>
+
             </li>
 
+            <?php } ?>
+
             <li>
-                <a href="index.php">
+
+                <a href="logout.php">
+
                     <i class="fa-solid fa-right-from-bracket"></i>
+
                     Cerrar Sesión
+
                 </a>
+
             </li>
 
         </ul>
 
     </aside>
-
-    <!-- CONTENIDO -->
-
     <main class="main">
 
-        <h1>Bienvenido a PawMatch</h1>
+    <h1>
 
-        <!-- TARJETAS -->
+        Bienvenido, <?php echo $_SESSION["nombre"]; ?>
 
-        <section class="cards">
+    </h1>
 
-            <div class="card">
-                <i class="fa-solid fa-dog"></i>
-                <h3>Mascotas Registradas</h3>
-                <h2 id="totalMascotas">0</h2>
-            </div>
+    <p style="margin-bottom:25px;">
 
-            <div class="card">
-                <i class="fa-solid fa-heart"></i>
-                <h3>Adopciones</h3>
-                <h2 id="totalAdopciones">0</h2>
-            </div>
+        Tipo de usuario:
 
-            <div class="card">
-                <i class="fa-solid fa-location-dot"></i>
-                <h3>Reportes</h3>
-                <h2 id="totalReportes">0</h2>
-            </div>
+        <strong><?php echo ucfirst($_SESSION["tipo_usuario"]); ?></strong>
 
-            <div class="card">
-                <i class="fa-solid fa-users"></i>
-                <h3>Usuarios</h3>
-                <h2 id="totalUsuarios">0</h2>
-            </div>
+    </p>
 
-        </section>
+    <!-- TARJETAS -->
 
-        <!-- BOTONES -->
+    <section class="cards">
 
-        <div class="botones">
+        <div class="card">
+
+            <i class="fa-solid fa-dog"></i>
+
+            <h3>Mascotas Registradas</h3>
+
+            <h2 id="totalMascotas">0</h2>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-heart"></i>
+
+            <h3>Adopciones</h3>
+
+            <h2 id="totalAdopciones">0</h2>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-location-dot"></i>
+
+            <h3>Reportes</h3>
+
+            <h2 id="totalReportes">0</h2>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-users"></i>
+
+            <h3>Usuarios</h3>
+
+            <h2 id="totalUsuarios">0</h2>
+
+        </div>
+
+    </section>
+
+    <!-- BOTONES -->
+
+    <div class="botones">
+
+        <?php if($_SESSION["tipo_usuario"]=="administrador"){ ?>
 
             <button class="btn" onclick="location.href='perdidas.php'">
+
                 Mascotas Perdidas
+
             </button>
 
             <button class="btn" onclick="location.href='encontradas.php'">
-                Mascotas Encontradas
-            </button>
 
-            <button class="btn" onclick="location.href='adopciones.php'">
-                Adopciones
+                Mascotas Encontradas
+
             </button>
 
             <button class="btn" onclick="location.href='admin.php'">
+
                 Administración
+
             </button>
 
-        </div>
+        <?php } ?>
 
-        <!-- BUSCADOR -->
+        <button class="btn" onclick="location.href='adopciones.php'">
 
-        <div class="buscador">
+            Adopciones
 
-            <input
-                type="text"
-                id="buscarMascota"
-                placeholder="Buscar mascota por nombre...">
+        </button>
 
-        </div>
+        <button class="btn" onclick="location.href='compatibilidad.php'">
 
-        <!-- TABLA -->
+            Compatibilidad
 
-        <section class="tabla">
+        </button>
 
-            <table>
+        <button class="btn" onclick="location.href='perfil.php'">
 
-                <thead>
+            Mi Perfil
 
-                    <tr>
+        </button>
 
-                        <th>Foto</th>
-                        <th>Nombre</th>
-                        <th>Especie</th>
-                        <th>Raza</th>
-                        <th>Edad</th>
-                        <th>Estado</th>
+    </div>
 
-                    </tr>
+    <!-- BUSCADOR -->
 
-                </thead>
+    <div class="buscador">
 
-                <tbody id="tablaMascotas">
+        <input
+            type="text"
+            id="buscarMascota"
+            placeholder="Buscar mascota por nombre...">
 
-                    <!-- JavaScript llenará esta tabla -->
+    </div>
 
-                </tbody>
+    <!-- TABLA -->
 
-            </table>
+    <section class="tabla">
 
-        </section>
+        <table>
 
-    </main>
+            <thead>
+
+                <tr>
+
+                    <th>Foto</th>
+                    <th>Nombre</th>
+                    <th>Especie</th>
+                    <th>Raza</th>
+                    <th>Edad</th>
+                    <th>Estado</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tablaMascotas">
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</main>
 
 </div>
 

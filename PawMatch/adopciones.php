@@ -1,3 +1,8 @@
+<?php
+
+include("config/verificar_sesion.php");
+
+?>
 <!DOCTYPE html>
 <html lang="es">
 

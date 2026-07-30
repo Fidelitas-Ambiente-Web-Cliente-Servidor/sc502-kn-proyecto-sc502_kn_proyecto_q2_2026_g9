@@ -1,17 +1,85 @@
+<?php
+
+include("config/conexion.php");
+
+$mensaje = "";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $nombre = trim($_POST["nombre"]);
+    $correo = trim($_POST["correo"]);
+    $password = $_POST["password"];
+    $confirmarPassword = $_POST["confirmarPassword"];
+    $telefono = trim($_POST["telefono"]);
+    $ubicacion = trim($_POST["ubicacion"]);
+    $tipoUsuario = $_POST["tipoUsuario"];
+
+    if ($password != $confirmarPassword) {
+
+        $mensaje = "Las contraseñas no coinciden.";
+
+    } else {
+
+        $consulta = $conexion->prepare("SELECT id_usuario FROM usuarios WHERE correo=?");
+        $consulta->bind_param("s", $correo);
+        $consulta->execute();
+        $consulta->store_result();
+
+        if ($consulta->num_rows > 0) {
+
+            $mensaje = "Ese correo ya está registrado.";
+
+        } else {
+
+            $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+            $insertar = $conexion->prepare("INSERT INTO usuarios(nombre,correo,contrasena,telefono,ubicacion,tipo_usuario) VALUES(?,?,?,?,?,?)");
+
+            $insertar->bind_param(
+                "ssssss",
+                $nombre,
+                $correo,
+                $passwordHash,
+                $telefono,
+                $ubicacion,
+                $tipoUsuario
+            );
+
+            if ($insertar->execute()) {
+
+                $mensaje = "Usuario registrado correctamente.";
+
+            } else {
+
+                $mensaje = "Error al registrar usuario.";
+
+            }
+
+            $insertar->close();
+
+        }
+
+        $consulta->close();
+
+    }
+
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
 
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>PawMatch | Registro</title>
 
-    <!-- CSS General -->
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- CSS Registro -->
     <link rel="stylesheet" href="css/registro.css">
 
 </head>
@@ -23,28 +91,18 @@
     <nav class="navbar">
 
         <div class="logo">
+
             🐾 PawMatch
+
         </div>
 
         <ul class="menu">
 
-            <li>
-                <a href="index.php">
-                    Inicio
-                </a>
-            </li>
+            <li><a href="index.php">Inicio</a></li>
 
-            <li>
-                <a href="login.php">
-                    Iniciar sesión
-                </a>
-            </li>
+            <li><a href="login.php">Iniciar sesión</a></li>
 
-            <li>
-                <a class="activo" href="registro.php">
-                    Registro
-                </a>
-            </li>
+            <li><a class="activo" href="registro.php">Registro</a></li>
 
         </ul>
 
@@ -56,128 +114,97 @@
 
 <section class="registro-container">
 
-    <div class="registro-card">
+<div class="registro-card">
 
-        <h1>
-            Crear cuenta PawMatch 🐾
-        </h1>
+<h1>Crear cuenta PawMatch 🐾</h1>
 
-        <p>
-            Únete a nuestra comunidad y ayuda a salvar vidas.
-        </p>
+<p>Únete a nuestra comunidad.</p>
 
-        <form id="formRegistro">
+<?php
 
-            <label for="nombre">
-                Nombre completo
-            </label>
+if($mensaje!=""){
 
-            <input
-                type="text"
-                id="nombre"
-                placeholder="Ejemplo: Guillermo Salazar"
-                required>
+    echo "<p id='mensajeRegistro'>$mensaje</p>";
 
-            <label for="correo">
-                Correo electrónico
-            </label>
+}
 
-            <input
-                type="email"
-                id="correo"
-                placeholder="correo@email.com"
-                required>
+?>
 
-            <label for="password">
-                Contraseña
-            </label>
+<form method="POST" action="">
 
-            <input
-                type="password"
-                id="password"
-                placeholder="Crear contraseña"
-                required>
+<label>Nombre completo</label>
 
-            <label for="confirmarPassword">
-                Confirmar contraseña
-            </label>
+<input
+type="text"
+name="nombre"
+required>
 
-            <input
-                type="password"
-                id="confirmarPassword"
-                placeholder="Confirmar contraseña"
-                required>
+<label>Correo electrónico</label>
 
-            <label for="telefono">
-                Teléfono
-            </label>
+<input
+type="email"
+name="correo"
+required>
 
-            <input
-                type="tel"
-                id="telefono"
-                placeholder="8888-8888">
+<label>Contraseña</label>
 
-            <label for="ubicacion">
-                Ubicación
-            </label>
+<input
+type="password"
+name="password"
+required>
 
-            <input
-                type="text"
-                id="ubicacion"
-                placeholder="Ejemplo: San José">
+<label>Confirmar contraseña</label>
 
-            <label for="tipoUsuario">
-                Tipo de usuario
-            </label>
+<input
+type="password"
+name="confirmarPassword"
+required>
 
-            <select id="tipoUsuario">
+<label>Teléfono</label>
 
-                <option value="">
-                    Seleccione una opción
-                </option>
+<input
+type="text"
+name="telefono">
 
-                <option value="adoptante">
-                    Adoptante
-                </option>
+<label>Ubicación</label>
 
-                <option value="rescatista">
-                    Rescatista
-                </option>
+<input
+type="text"
+name="ubicacion">
 
-                <option value="administrador">
-                    Administrador
-                </option>
+<label>Tipo de usuario</label>
 
-            </select>
+<select name="tipoUsuario" required>
 
-            <label for="imagen">
-                Foto de perfil
-            </label>
+<option value="adoptante">Adoptante</option>
 
-            <input
-                type="file"
-                id="imagen"
-                accept="image/*">
+<option value="rescatista">Rescatista</option>
 
-            <div id="mensajeRegistro"></div>
+<option value="administrador">Administrador</option>
 
-            <button type="submit">
-                Crear cuenta
-            </button>
+</select>
 
-        </form>
+<button type="submit">
 
-        <p class="enlace-login">
+Crear cuenta
 
-            ¿Ya tienes cuenta?
+</button>
 
-            <a href="login.php">
-                Inicia sesión aquí
-            </a>
+</form>
 
-        </p>
+<p class="enlace-login">
 
-    </div>
+¿Ya tienes cuenta?
+
+<a href="login.php">
+
+Inicia sesión aquí
+
+</a>
+
+</p>
+
+</div>
 
 </section>
 
@@ -185,14 +212,13 @@
 
 <footer>
 
-    <p>
-        © 2026 PawMatch |
-        Conectando mascotas con personas responsables
-    </p>
+<p>
+
+© 2026 PawMatch | Conectando mascotas con personas responsables
+
+</p>
 
 </footer>
-
-<script src="js/login.js"></script>
 
 </body>
 

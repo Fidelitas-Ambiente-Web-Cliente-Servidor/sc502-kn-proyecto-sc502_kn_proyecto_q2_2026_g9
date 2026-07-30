@@ -1,9 +1,61 @@
+<?php
+
+session_start();
+
+include("config/conexion.php");
+
+$mensaje = "";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $correo = trim($_POST["correo"]);
+    $password = $_POST["password"];
+
+    $consulta = $conexion->prepare("SELECT id_usuario, nombre, correo, contrasena, tipo_usuario FROM usuarios WHERE correo=?");
+    $consulta->bind_param("s", $correo);
+    $consulta->execute();
+
+    $resultado = $consulta->get_result();
+
+    if ($resultado->num_rows == 1) {
+
+        $usuario = $resultado->fetch_assoc();
+
+        if (password_verify($password, $usuario["contrasena"])) {
+
+            $_SESSION["id_usuario"] = $usuario["id_usuario"];
+            $_SESSION["nombre"] = $usuario["nombre"];
+            $_SESSION["correo"] = $usuario["correo"];
+            $_SESSION["tipo_usuario"] = $usuario["tipo_usuario"];
+
+            header("Location: dashboard.php");
+            exit();
+
+        } else {
+
+            $mensaje = "Contraseña incorrecta.";
+
+        }
+
+    } else {
+
+        $mensaje = "El correo no existe.";
+
+    }
+
+    $consulta->close();
+
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
 
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Iniciar Sesión | PawMatch</title>
@@ -29,19 +81,25 @@
 
     </div>
 
-    <div class="error" id="error"></div>
+    <?php if($mensaje!=""){ ?>
 
-    <div class="success" id="success"></div>
+        <div class="error" style="display:block;">
 
-    <form id="loginForm">
+            <?php echo $mensaje; ?>
+
+        </div>
+
+    <?php } ?>
+
+    <form method="POST" action="">
 
         <div class="campo">
 
-            <label for="correo">Correo Electrónico</label>
+            <label>Correo Electrónico</label>
 
             <input
                 type="email"
-                id="correo"
+                name="correo"
                 placeholder="correo@ejemplo.com"
                 required>
 
@@ -49,11 +107,11 @@
 
         <div class="campo">
 
-            <label for="password">Contraseña</label>
+            <label>Contraseña</label>
 
             <input
                 type="password"
-                id="password"
+                name="password"
                 placeholder="********"
                 required>
 
@@ -86,8 +144,6 @@
     </div>
 
 </div>
-
-<script src="js/login.js"></script>
 
 </body>
 
