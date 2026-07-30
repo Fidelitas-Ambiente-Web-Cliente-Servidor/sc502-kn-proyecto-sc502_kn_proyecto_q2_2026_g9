@@ -30,23 +30,68 @@
 
         <ul>
 
-            <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+            <li>
+                <a href="dashboard.php">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
 
-            <li><a href="perdidas.html"><i class="fa-solid fa-dog"></i> Perdidas</a></li>
+            <li>
+                <a href="perdidas.php">
+                    <i class="fa-solid fa-dog"></i>
+                    Perdidas
+                </a>
+            </li>
 
-            <li><a href="encontradas.html"><i class="fa-solid fa-cat"></i> Encontradas</a></li>
+            <li>
+                <a href="encontradas.php">
+                    <i class="fa-solid fa-cat"></i>
+                    Encontradas
+                </a>
+            </li>
 
-            <li><a href="adopcion.html"><i class="fa-solid fa-heart"></i> Adopciones</a></li>
+            <li>
+                <a href="adopciones.php">
+                    <i class="fa-solid fa-heart"></i>
+                    Adopciones
+                </a>
+            </li>
 
-            <li><a href="compatibilidad.html" class="activo"><i class="fa-solid fa-handshake"></i> Compatibilidad</a></li>
+            <li>
+                <a href="compatibilidad.php" class="activo">
+                    <i class="fa-solid fa-handshake"></i>
+                    Compatibilidad
+                </a>
+            </li>
 
-            <li><a href="historial.html"><i class="fa-solid fa-clock-rotate-left"></i> Historial</a></li>
+            <li>
+                <a href="historia.php">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    Historial
+                </a>
+            </li>
 
-            <li><a href="perfil.html"><i class="fa-solid fa-user"></i> Perfil</a></li>
+            <li>
+                <a href="perfil.php">
+                    <i class="fa-solid fa-user"></i>
+                    Perfil
+                </a>
+            </li>
 
-            <li><a href="admin.html"><i class="fa-solid fa-user-shield"></i> Administración</a></li>
+            <li>
+                <a href="admin.php">
+                    <i class="fa-solid fa-user-shield"></i>
+                    Administración
+                </a>
+            </li>
 
-            <li><a href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Salir</a></li>
+            <li>
+                <a href="index.php">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Salir
+                </a>
+            </li>
 
         </ul>
 
@@ -121,9 +166,7 @@
                 </div>
 
                 <button class="btn" type="submit">
-
                     Buscar Compatibilidad
-
                 </button>
 
             </form>
@@ -141,17 +184,11 @@
                     <tr>
 
                         <th>Foto</th>
-
                         <th>Nombre</th>
-
                         <th>Especie</th>
-
                         <th>Raza</th>
-
                         <th>Edad</th>
-
                         <th>Compatibilidad</th>
-
                         <th>Acción</th>
 
                     </tr>

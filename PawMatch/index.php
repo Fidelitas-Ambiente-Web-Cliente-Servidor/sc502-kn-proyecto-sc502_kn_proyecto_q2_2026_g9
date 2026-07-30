@@ -28,13 +28,13 @@
 
             <ul class="menu">
 
-                <li><a href="index.html" class="activo">Inicio</a></li>
+                <li><a href="index.php" class="activo">Inicio</a></li>
 
-                <li><a href="login.html">Iniciar Sesión</a></li>
+                <li><a href="login.php">Iniciar Sesión</a></li>
 
-                <li><a href="registro.html">Registrarse</a></li>
+                <li><a href="registro.php">Registrarse</a></li>
 
-                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="dashboard.php">Dashboard</a></li>
 
             </ul>
 
@@ -58,11 +58,11 @@
 
             <div class="botones">
 
-                <a href="registro.html" class="btn btn-principal">
+                <a href="registro.php" class="btn btn-principal">
                     Comenzar
                 </a>
 
-                <a href="dashboard.html" class="btn btn-secundario">
+                <a href="dashboard.php" class="btn btn-secundario">
                     Ver Mascotas
                 </a>
 
@@ -201,7 +201,7 @@
 
             <div class="testimonio">
 
-                <img src="https://randomuser.me/api/portraits/women/12.jpg">
+                <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="María">
 
                 <h3>María Rodríguez</h3>
 
@@ -214,7 +214,7 @@
 
             <div class="testimonio">
 
-                <img src="https://randomuser.me/api/portraits/men/22.jpg">
+                <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Carlos">
 
                 <h3>Carlos Gómez</h3>
 
@@ -226,7 +226,7 @@
 
             <div class="testimonio">
 
-                <img src="https://randomuser.me/api/portraits/women/44.jpg">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Andrea">
 
                 <h3>Andrea Mora</h3>
 
@@ -254,11 +254,8 @@
         <div class="redes">
 
             <i class="fab fa-facebook"></i>
-
             <i class="fab fa-instagram"></i>
-
             <i class="fab fa-x-twitter"></i>
-
             <i class="fab fa-youtube"></i>
 
         </div>

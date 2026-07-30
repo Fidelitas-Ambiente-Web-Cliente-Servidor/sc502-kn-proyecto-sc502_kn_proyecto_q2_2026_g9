@@ -52,7 +52,7 @@
             </li>
 
             <li>
-                <a href="adopcion.php">
+                <a href="adopciones.php">
                     <i class="fa-solid fa-heart"></i>
                     Adopciones
                 </a>
@@ -66,7 +66,7 @@
             </li>
 
             <li>
-                <a href="historial.php">
+                <a href="historia.php">
                     <i class="fa-solid fa-clock-rotate-left"></i>
                     Historial
                 </a>
@@ -108,43 +108,27 @@
         <section class="cards">
 
             <div class="card">
-
                 <i class="fa-solid fa-dog"></i>
-
                 <h3>Mascotas Registradas</h3>
-
                 <h2 id="totalMascotas">0</h2>
-
             </div>
 
             <div class="card">
-
                 <i class="fa-solid fa-heart"></i>
-
                 <h3>Adopciones</h3>
-
                 <h2 id="totalAdopciones">0</h2>
-
             </div>
 
             <div class="card">
-
                 <i class="fa-solid fa-location-dot"></i>
-
                 <h3>Reportes</h3>
-
                 <h2 id="totalReportes">0</h2>
-
             </div>
 
             <div class="card">
-
                 <i class="fa-solid fa-users"></i>
-
                 <h3>Usuarios</h3>
-
                 <h2 id="totalUsuarios">0</h2>
-
             </div>
 
         </section>
@@ -153,19 +137,19 @@
 
         <div class="botones">
 
-            <button class="btn" onclick="location.href='perdidas.html'">
+            <button class="btn" onclick="location.href='perdidas.php'">
                 Mascotas Perdidas
             </button>
 
-            <button class="btn" onclick="location.href='encontradas.html'">
+            <button class="btn" onclick="location.href='encontradas.php'">
                 Mascotas Encontradas
             </button>
 
-            <button class="btn" onclick="location.href='adopcion.html'">
+            <button class="btn" onclick="location.href='adopciones.php'">
                 Adopciones
             </button>
 
-            <button class="btn" onclick="location.href='admin.html'">
+            <button class="btn" onclick="location.href='admin.php'">
                 Administración
             </button>
 

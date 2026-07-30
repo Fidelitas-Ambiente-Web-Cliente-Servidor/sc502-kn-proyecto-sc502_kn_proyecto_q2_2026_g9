@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="css/login.css">
 
     <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
 </head>
 
@@ -37,7 +37,7 @@
 
         <div class="campo">
 
-            <label>Correo Electrónico</label>
+            <label for="correo">Correo Electrónico</label>
 
             <input
                 type="email"
@@ -49,7 +49,7 @@
 
         <div class="campo">
 
-            <label>Contraseña</label>
+            <label for="password">Contraseña</label>
 
             <input
                 type="password"
@@ -71,13 +71,13 @@
 
     <div class="links">
 
-        <a href="registro.html">
+        <a href="registro.php">
 
             Crear Cuenta
 
         </a>
 
-        <a href="index.html">
+        <a href="index.php">
 
             Volver al Inicio
 

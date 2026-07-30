@@ -30,23 +30,68 @@
 
         <ul>
 
-            <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+            <li>
+                <a href="dashboard.php">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
 
-            <li><a href="perdidas.html"><i class="fa-solid fa-triangle-exclamation"></i> Perdidas</a></li>
+            <li>
+                <a href="perdidas.php">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Perdidas
+                </a>
+            </li>
 
-            <li><a href="encontradas.html" class="activo"><i class="fa-solid fa-location-dot"></i> Encontradas</a></li>
+            <li>
+                <a href="encontradas.php" class="activo">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Encontradas
+                </a>
+            </li>
 
-            <li><a href="adopcion.html"><i class="fa-solid fa-heart"></i> Adopciones</a></li>
+            <li>
+                <a href="adopciones.php">
+                    <i class="fa-solid fa-heart"></i>
+                    Adopciones
+                </a>
+            </li>
 
-            <li><a href="compatibilidad.html"><i class="fa-solid fa-handshake"></i> Compatibilidad</a></li>
+            <li>
+                <a href="compatibilidad.php">
+                    <i class="fa-solid fa-handshake"></i>
+                    Compatibilidad
+                </a>
+            </li>
 
-            <li><a href="historial.html"><i class="fa-solid fa-clock-rotate-left"></i> Historial</a></li>
+            <li>
+                <a href="historia.php">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    Historial
+                </a>
+            </li>
 
-            <li><a href="perfil.html"><i class="fa-solid fa-user"></i> Perfil</a></li>
+            <li>
+                <a href="perfil.php">
+                    <i class="fa-solid fa-user"></i>
+                    Perfil
+                </a>
+            </li>
 
-            <li><a href="admin.html"><i class="fa-solid fa-user-shield"></i> Administración</a></li>
+            <li>
+                <a href="admin.php">
+                    <i class="fa-solid fa-user-shield"></i>
+                    Administración
+                </a>
+            </li>
 
-            <li><a href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</a></li>
+            <li>
+                <a href="index.php">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Cerrar Sesión
+                </a>
+            </li>
 
         </ul>
 

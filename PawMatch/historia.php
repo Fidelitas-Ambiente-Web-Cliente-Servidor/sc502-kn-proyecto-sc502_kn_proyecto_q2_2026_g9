@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Adopciones | PawMatch</title>
+    <title>Historial | PawMatch</title>
 
     <link rel="stylesheet" href="css/dashboard.css">
 
@@ -31,65 +31,65 @@
         <ul>
 
             <li>
-                <a href="dashboard.html">
+                <a href="dashboard.php">
                     <i class="fa-solid fa-house"></i>
                     Dashboard
                 </a>
             </li>
 
             <li>
-                <a href="perdidas.html">
-                    <i class="fa-solid fa-dog"></i>
+                <a href="perdidas.php">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
                     Perdidas
                 </a>
             </li>
 
             <li>
-                <a href="encontradas.html">
-                    <i class="fa-solid fa-cat"></i>
+                <a href="encontradas.php">
+                    <i class="fa-solid fa-location-dot"></i>
                     Encontradas
                 </a>
             </li>
 
             <li>
-                <a href="adopcion.html" class="activo">
+                <a href="adopciones.php">
                     <i class="fa-solid fa-heart"></i>
                     Adopciones
                 </a>
             </li>
 
             <li>
-                <a href="compatibilidad.html">
+                <a href="compatibilidad.php">
                     <i class="fa-solid fa-handshake"></i>
                     Compatibilidad
                 </a>
             </li>
 
             <li>
-                <a href="historial.html">
+                <a href="historia.php" class="activo">
                     <i class="fa-solid fa-clock-rotate-left"></i>
                     Historial
                 </a>
             </li>
 
             <li>
-                <a href="perfil.html">
+                <a href="perfil.php">
                     <i class="fa-solid fa-user"></i>
                     Perfil
                 </a>
             </li>
 
             <li>
-                <a href="admin.html">
+                <a href="admin.php">
                     <i class="fa-solid fa-user-shield"></i>
                     Administración
                 </a>
             </li>
 
             <li>
-                <a href="index.html">
+                <a href="index.php">
                     <i class="fa-solid fa-right-from-bracket"></i>
-                    Salir
+                    Cerrar Sesión
                 </a>
             </li>
 
@@ -101,62 +101,56 @@
 
     <main class="main">
 
-        <h1>Centro de Adopciones</h1>
+        <h1>Historial de Adopciones y Reportes</h1>
 
-        <div class="cards">
+        <!-- TARJETAS -->
+
+        <section class="cards">
 
             <div class="card">
 
-                <i class="fa-solid fa-heart"></i>
+                <i class="fa-solid fa-heart-circle-check"></i>
 
-                <h3>Mascotas Disponibles</h3>
+                <h3>Adopciones</h3>
 
-                <h2 id="totalDisponibles">0</h2>
+                <h2 id="totalAdopciones">0</h2>
 
             </div>
 
             <div class="card">
 
-                <i class="fa-solid fa-house"></i>
+                <i class="fa-solid fa-file-circle-check"></i>
 
-                <h3>Adoptadas</h3>
+                <h3>Reportes Cerrados</h3>
 
-                <h2 id="totalAdoptadas">0</h2>
+                <h2 id="totalReportes">0</h2>
 
             </div>
 
             <div class="card">
 
-                <i class="fa-solid fa-file-signature"></i>
+                <i class="fa-solid fa-calendar-days"></i>
 
-                <h3>Solicitudes</h3>
+                <h3>Registros</h3>
 
-                <h2 id="totalSolicitudes">0</h2>
+                <h2 id="totalHistorial">0</h2>
 
             </div>
 
-        </div>
+        </section>
+
+        <!-- BUSCADOR -->
 
         <div class="buscador">
 
             <input
                 type="text"
-                id="buscarMascota"
-                placeholder="Buscar mascota...">
+                id="buscarHistorial"
+                placeholder="Buscar por mascota, usuario o fecha...">
 
         </div>
 
-        <div class="botones">
-
-            <button class="btn" id="btnNuevaSolicitud">
-                Nueva Solicitud
-            </button>
-
-            <button class="btn" id="btnActualizar">
-                Actualizar
-            </button>
-
-        </div>
+        <!-- TABLA -->
 
         <section class="tabla">
 
@@ -166,21 +160,19 @@
 
                     <tr>
 
-                        <th>Foto</th>
-                        <th>Nombre</th>
-                        <th>Especie</th>
-                        <th>Raza</th>
-                        <th>Edad</th>
-                        <th>Estado</th>
+                        <th>Fecha</th>
+                        <th>Mascota</th>
+                        <th>Usuario</th>
                         <th>Acción</th>
+                        <th>Estado</th>
 
                     </tr>
 
                 </thead>
 
-                <tbody id="tablaAdopciones">
+                <tbody id="tablaHistorial">
 
-                    <!-- JavaScript cargará la información -->
+                    <!-- JavaScript llenará esta tabla -->
 
                 </tbody>
 
@@ -192,7 +184,7 @@
 
 </div>
 
-<script src="js/adopciones.js"></script>
+<script src="js/historial.js"></script>
 
 </body>
 
