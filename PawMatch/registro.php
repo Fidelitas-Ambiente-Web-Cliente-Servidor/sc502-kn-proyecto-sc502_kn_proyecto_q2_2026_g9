@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="css/style.css">
 
     <!-- CSS Registro -->
-    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/registro.css">
 
 </head>
 
@@ -56,132 +56,128 @@
 
 <section class="registro-container">
 
-<div class="registro-card">
+    <div class="registro-card">
 
-<h1>
-    Crear cuenta PawMatch 🐾
-</h1>
+        <h1>
+            Crear cuenta PawMatch 🐾
+        </h1>
 
-<p>
-    Únete a nuestra comunidad y ayuda a salvar vidas.
-</p>
+        <p>
+            Únete a nuestra comunidad y ayuda a salvar vidas.
+        </p>
 
-<form id="formRegistro">
+        <form id="formRegistro">
 
-<label for="nombre">
-    Nombre completo
-</label>
+            <label for="nombre">
+                Nombre completo
+            </label>
 
-<input
-type="text"
-id="nombre"
-placeholder="Ejemplo: Guillermo Salazar"
-required>
+            <input
+                type="text"
+                id="nombre"
+                placeholder="Ejemplo: Guillermo Salazar"
+                required>
 
-<label for="correo">
-    Correo electrónico
-</label>
+            <label for="correo">
+                Correo electrónico
+            </label>
 
-<input
-type="email"
-id="correo"
-placeholder="correo@email.com"
-required>
+            <input
+                type="email"
+                id="correo"
+                placeholder="correo@email.com"
+                required>
 
-<label for="password">
-    Contraseña
-</label>
+            <label for="password">
+                Contraseña
+            </label>
 
-<input
-type="password"
-id="password"
-placeholder="Crear contraseña"
-required>
+            <input
+                type="password"
+                id="password"
+                placeholder="Crear contraseña"
+                required>
 
-<label for="confirmarPassword">
-    Confirmar contraseña
-</label>
+            <label for="confirmarPassword">
+                Confirmar contraseña
+            </label>
 
-<input
-type="password"
-id="confirmarPassword"
-placeholder="Confirmar contraseña"
-required>
+            <input
+                type="password"
+                id="confirmarPassword"
+                placeholder="Confirmar contraseña"
+                required>
 
-<label for="telefono">
-    Teléfono
-</label>
+            <label for="telefono">
+                Teléfono
+            </label>
 
-<input
-type="tel"
-id="telefono"
-placeholder="8888-8888">
+            <input
+                type="tel"
+                id="telefono"
+                placeholder="8888-8888">
 
-<label for="ubicacion">
-    Ubicación
-</label>
+            <label for="ubicacion">
+                Ubicación
+            </label>
 
-<input
-type="text"
-id="ubicacion"
-placeholder="Ejemplo: San José">
+            <input
+                type="text"
+                id="ubicacion"
+                placeholder="Ejemplo: San José">
 
-<label for="tipoUsuario">
-    Tipo de usuario
-</label>
+            <label for="tipoUsuario">
+                Tipo de usuario
+            </label>
 
-<select id="tipoUsuario">
+            <select id="tipoUsuario">
 
-<option value="">
-Seleccione una opción
-</option>
+                <option value="">
+                    Seleccione una opción
+                </option>
 
-<option value="adoptante">
-Adoptante
-</option>
+                <option value="adoptante">
+                    Adoptante
+                </option>
 
-<option value="rescatista">
-Rescatista
-</option>
+                <option value="rescatista">
+                    Rescatista
+                </option>
 
-<option value="administrador">
-Administrador
-</option>
+                <option value="administrador">
+                    Administrador
+                </option>
 
-</select>
+            </select>
 
-<label for="imagen">
-    Foto de perfil
-</label>
+            <label for="imagen">
+                Foto de perfil
+            </label>
 
-<input
-type="file"
-id="imagen"
-accept="image/*">
+            <input
+                type="file"
+                id="imagen"
+                accept="image/*">
 
-<div id="mensajeRegistro">
+            <div id="mensajeRegistro"></div>
 
-</div>
+            <button type="submit">
+                Crear cuenta
+            </button>
 
-<button type="submit">
+        </form>
 
-Crear cuenta
+        <p class="enlace-login">
 
-</button>
+            ¿Ya tienes cuenta?
 
-</form>
+            <a href="login.php">
+                Inicia sesión aquí
+            </a>
 
-<p class="enlace-login">
+        </p>
 
-¿Ya tienes cuenta?
-
-<a href="login.php">
-Inicia sesión aquí
-</a>
-
-</p>
-
-</div>
+    </div>
 
 </section>
 
@@ -189,10 +185,10 @@ Inicia sesión aquí
 
 <footer>
 
-<p>
-© 2026 PawMatch |
-Conectando mascotas con personas responsables
-</p>
+    <p>
+        © 2026 PawMatch |
+        Conectando mascotas con personas responsables
+    </p>
 
 </footer>
 
