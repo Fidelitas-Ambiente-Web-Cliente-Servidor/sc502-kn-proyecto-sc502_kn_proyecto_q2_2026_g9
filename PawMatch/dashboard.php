@@ -1,23 +1,127 @@
 <?php
 
 include("config/verificar_sesion.php");
+include("config/conexion.php");
+
+$id_usuario = $_SESSION["id_usuario"];
+$tipo = $_SESSION["tipo_usuario"];
+
+/*-------------------------
+TOTAL MASCOTAS
+-------------------------*/
+
+if($tipo=="administrador"){
+
+$r=$conexion->query("
+SELECT COUNT(*) total
+FROM mascotas
+");
+
+$totalMascotas=$r->fetch_assoc()["total"];
+
+}else{
+
+$stmt=$conexion->prepare("
+SELECT COUNT(*) total
+FROM mascotas
+WHERE id_usuario=?
+");
+
+$stmt->bind_param("i",$id_usuario);
+$stmt->execute();
+
+$totalMascotas=$stmt->get_result()->fetch_assoc()["total"];
+
+}
+
+/*-------------------------
+TOTAL ADOPCIONES
+-------------------------*/
+
+if($tipo=="administrador"){
+
+$r=$conexion->query("
+SELECT COUNT(*) total
+FROM solicitudes
+");
+
+$totalAdopciones=$r->fetch_assoc()["total"];
+
+}else{
+
+$stmt=$conexion->prepare("
+SELECT COUNT(*) total
+FROM solicitudes
+WHERE id_usuario=?
+");
+
+$stmt->bind_param("i",$id_usuario);
+$stmt->execute();
+
+$totalAdopciones=$stmt->get_result()->fetch_assoc()["total"];
+
+}
+
+/*-------------------------
+REPORTES
+-------------------------*/
+
+if($tipo=="administrador"){
+
+$r=$conexion->query("
+SELECT COUNT(*) total
+FROM mascotas
+WHERE estado='Perdida'
+");
+
+$totalReportes=$r->fetch_assoc()["total"];
+
+}else{
+
+$stmt=$conexion->prepare("
+SELECT COUNT(*) total
+FROM mascotas
+WHERE estado='Perdida'
+AND id_usuario=?
+");
+
+$stmt->bind_param("i",$id_usuario);
+$stmt->execute();
+
+$totalReportes=$stmt->get_result()->fetch_assoc()["total"];
+
+}
+
+/*-------------------------
+USUARIOS
+-------------------------*/
+
+$r=$conexion->query("
+SELECT COUNT(*) total
+FROM usuarios
+");
+
+$totalUsuarios=$r->fetch_assoc()["total"];
 
 ?>
-
 <!DOCTYPE html>
+
 <html lang="es">
 
 <head>
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
 
-    <title>Dashboard | PawMatch</title>
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
 
-    <link rel="stylesheet" href="css/dashboard.css">
+<title>Dashboard | PawMatch</title>
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link rel="stylesheet"
+href="css/dashboard.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
 </head>
 
@@ -25,300 +129,460 @@ include("config/verificar_sesion.php");
 
 <div class="dashboard">
 
-    <aside class="sidebar">
+<aside class="sidebar">
 
-        <h2>
+<h2>
 
-            <i class="fa-solid fa-paw"></i>
+<i class="fa-solid fa-paw"></i>
 
-            PawMatch
+PawMatch
 
-        </h2>
+</h2>
 
-        <p style="text-align:center;margin-bottom:25px;">
+<p style="text-align:center;margin-bottom:25px;">
 
-            <strong><?php echo $_SESSION["nombre"]; ?></strong>
+<strong>
 
-            <br>
+<?php echo $_SESSION["nombre"]; ?>
 
-            <?php echo ucfirst($_SESSION["tipo_usuario"]); ?>
+</strong>
 
-        </p>
+<br>
 
-        <ul>
+<?php echo ucfirst($_SESSION["tipo_usuario"]); ?>
 
-            <li>
+</p>
 
-                <a href="dashboard.php" class="activo">
+<ul>
 
-                    <i class="fa-solid fa-house"></i>
+<li>
 
-                    Dashboard
+<a class="activo"
+href="dashboard.php">
 
-                </a>
+<i class="fa-solid fa-house"></i>
 
-            </li>
+Dashboard
 
-            <?php if($_SESSION["tipo_usuario"]=="administrador"){ ?>
+</a>
 
-            <li>
+</li>
 
-                <a href="perdidas.php">
+<?php if($tipo=="administrador"){ ?>
 
-                    <i class="fa-solid fa-triangle-exclamation"></i>
+<li>
 
-                    Perdidas
+<a href="perdidas.php">
 
-                </a>
+<i class="fa-solid fa-triangle-exclamation"></i>
 
-            </li>
+Perdidas
 
-            <li>
+</a>
 
-                <a href="encontradas.php">
+</li>
 
-                    <i class="fa-solid fa-location-dot"></i>
+<li>
 
-                    Encontradas
+<a href="encontradas.php">
 
-                </a>
+<i class="fa-solid fa-location-dot"></i>
 
-            </li>
+Encontradas
 
-            <?php } ?>
+</a>
 
-            <li>
+</li>
 
-                <a href="adopciones.php">
+<?php } ?>
 
-                    <i class="fa-solid fa-heart"></i>
+<li>
 
-                    Adopciones
+<a href="adopciones.php">
 
-                </a>
+<i class="fa-solid fa-heart"></i>
 
-            </li>
+Adopciones
 
-            <li>
+</a>
 
-                <a href="compatibilidad.php">
+</li>
 
-                    <i class="fa-solid fa-handshake"></i>
+<li>
 
-                    Compatibilidad
+<a href="compatibilidad.php">
 
-                </a>
+<i class="fa-solid fa-handshake"></i>
 
-            </li>
+Compatibilidad
 
-            <li>
+</a>
 
-                <a href="historia.php">
+</li>
 
-                    <i class="fa-solid fa-clock-rotate-left"></i>
+<li>
 
-                    Historial
+<a href="historia.php">
 
-                </a>
+<i class="fa-solid fa-clock-rotate-left"></i>
 
-            </li>
+Historial
 
-            <li>
+</a>
 
-                <a href="perfil.php">
+</li>
 
-                    <i class="fa-solid fa-user"></i>
+<li>
 
-                    Perfil
+<a href="perfil.php">
 
-                </a>
+<i class="fa-solid fa-user"></i>
 
-            </li>
+Perfil
 
-            <?php if($_SESSION["tipo_usuario"]=="administrador"){ ?>
+</a>
 
-            <li>
+</li>
 
-                <a href="admin.php">
+<?php if($tipo=="administrador"){ ?>
 
-                    <i class="fa-solid fa-user-shield"></i>
+<li>
 
-                    Administración
+<a href="admin.php">
 
-                </a>
+<i class="fa-solid fa-user-shield"></i>
 
-            </li>
+Administración
 
-            <?php } ?>
+</a>
 
-            <li>
+</li>
 
-                <a href="logout.php">
+<?php } ?>
 
-                    <i class="fa-solid fa-right-from-bracket"></i>
+<li>
 
-                    Cerrar Sesión
+<a href="logout.php">
 
-                </a>
+<i class="fa-solid fa-right-from-bracket"></i>
 
-            </li>
+Cerrar Sesión
 
-        </ul>
+</a>
 
-    </aside>
-    <main class="main">
+</li>
 
-    <h1>
+</ul>
 
-        Bienvenido, <?php echo $_SESSION["nombre"]; ?>
+</aside>
 
-    </h1>
+<main class="main">
 
-    <p style="margin-bottom:25px;">
+<h1>
 
-        Tipo de usuario:
+Bienvenido,
 
-        <strong><?php echo ucfirst($_SESSION["tipo_usuario"]); ?></strong>
+<?php echo $_SESSION["nombre"]; ?>
 
-    </p>
+</h1>
 
-    <!-- TARJETAS -->
+<p>
 
-    <section class="cards">
+Tipo de usuario:
 
-        <div class="card">
+<strong>
 
-            <i class="fa-solid fa-dog"></i>
+<?php echo ucfirst($tipo); ?>
 
-            <h3>Mascotas Registradas</h3>
+</strong>
 
-            <h2 id="totalMascotas">0</h2>
+</p>
+<!-- TARJETAS -->
 
-        </div>
+<section class="cards">
 
-        <div class="card">
+    <div class="card">
 
-            <i class="fa-solid fa-heart"></i>
+        <i class="fa-solid fa-dog"></i>
 
-            <h3>Adopciones</h3>
+        <h3>Mascotas Registradas</h3>
 
-            <h2 id="totalAdopciones">0</h2>
-
-        </div>
-
-        <div class="card">
-
-            <i class="fa-solid fa-location-dot"></i>
-
-            <h3>Reportes</h3>
-
-            <h2 id="totalReportes">0</h2>
-
-        </div>
-
-        <div class="card">
-
-            <i class="fa-solid fa-users"></i>
-
-            <h3>Usuarios</h3>
-
-            <h2 id="totalUsuarios">0</h2>
-
-        </div>
-
-    </section>
-
-    <!-- BOTONES -->
-
-    <div class="botones">
-
-        <?php if($_SESSION["tipo_usuario"]=="administrador"){ ?>
-
-            <button class="btn" onclick="location.href='perdidas.php'">
-
-                Mascotas Perdidas
-
-            </button>
-
-            <button class="btn" onclick="location.href='encontradas.php'">
-
-                Mascotas Encontradas
-
-            </button>
-
-            <button class="btn" onclick="location.href='admin.php'">
-
-                Administración
-
-            </button>
-
-        <?php } ?>
-
-        <button class="btn" onclick="location.href='adopciones.php'">
-
-            Adopciones
-
-        </button>
-
-        <button class="btn" onclick="location.href='compatibilidad.php'">
-
-            Compatibilidad
-
-        </button>
-
-        <button class="btn" onclick="location.href='perfil.php'">
-
-            Mi Perfil
-
-        </button>
+        <h2><?php echo $totalMascotas; ?></h2>
 
     </div>
 
-    <!-- BUSCADOR -->
+    <div class="card">
 
-    <div class="buscador">
+        <i class="fa-solid fa-heart"></i>
 
-        <input
-            type="text"
-            id="buscarMascota"
-            placeholder="Buscar mascota por nombre...">
+        <h3>Adopciones</h3>
+
+        <h2><?php echo $totalAdopciones; ?></h2>
 
     </div>
 
-    <!-- TABLA -->
+    <div class="card">
 
-    <section class="tabla">
+        <i class="fa-solid fa-location-dot"></i>
 
-        <table>
+        <h3>Reportes</h3>
 
-            <thead>
+        <h2><?php echo $totalReportes; ?></h2>
 
-                <tr>
+    </div>
 
-                    <th>Foto</th>
-                    <th>Nombre</th>
-                    <th>Especie</th>
-                    <th>Raza</th>
-                    <th>Edad</th>
-                    <th>Estado</th>
+   <?php if($tipo=="administrador"){ ?>
 
-                </tr>
+<div class="card">
 
-            </thead>
+    <i class="fa-solid fa-users"></i>
 
-            <tbody id="tablaMascotas">
+    <h3>Usuarios</h3>
 
-            </tbody>
+    <h2><?php echo $totalUsuarios; ?></h2>
 
-        </table>
+</div>
 
-    </section>
+<?php } ?>
 
+</section>
+
+<!-- BOTONES -->
+
+<div class="botones">
+
+<?php if($tipo=="administrador"){ ?>
+
+<button
+class="btn"
+onclick="location.href='perdidas.php'">
+
+Mascotas Perdidas
+
+</button>
+
+<button
+class="btn"
+onclick="location.href='encontradas.php'">
+
+Mascotas Encontradas
+
+</button>
+
+<button
+class="btn"
+onclick="location.href='admin.php'">
+
+Administración
+
+</button>
+
+<?php } ?>
+
+<button
+class="btn"
+onclick="location.href='adopciones.php'">
+
+Adopciones
+
+</button>
+
+<button
+class="btn"
+onclick="location.href='compatibilidad.php'">
+
+Compatibilidad
+
+</button>
+
+<button
+class="btn"
+onclick="location.href='perfil.php'">
+
+Mi Perfil
+
+</button>
+
+</div>
+
+<!-- BUSCADOR -->
+
+<div class="buscador">
+
+<input
+type="text"
+id="buscarMascota"
+placeholder="Buscar mascota por nombre...">
+
+</div>
+
+<!-- TABLA -->
+
+<section class="tabla">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Foto</th>
+<th>Nombre</th>
+<th>Especie</th>
+<th>Raza</th>
+<th>Edad</th>
+<th>Estado</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<?php
+
+if($tipo=="administrador"){
+
+$sql="
+SELECT *
+FROM mascotas
+ORDER BY fecha_publicacion DESC";
+
+$stmt=$conexion->prepare($sql);
+
+}else{
+
+$sql="
+SELECT *
+FROM mascotas
+WHERE id_usuario=?
+ORDER BY fecha_publicacion DESC";
+
+$stmt=$conexion->prepare($sql);
+$stmt->bind_param("i",$id_usuario);
+
+}
+
+$stmt->execute();
+
+$resultado=$stmt->get_result();
+
+if($resultado->num_rows>0){
+
+while($m=$resultado->fetch_assoc()){
+
+?>
+
+<tr>
+
+<td>
+
+<?php
+
+if(!empty($m["imagen"])){
+
+?>
+
+<img
+src="img/mascotas/<?php echo $m["imagen"]; ?>"
+width="70"
+height="70"
+style="border-radius:10px;object-fit:cover;">
+
+<?php
+
+}else{
+
+echo "Sin foto";
+
+}
+
+?>
+
+</td>
+
+<td><?php echo $m["nombre"]; ?></td>
+
+<td><?php echo $m["especie"]; ?></td>
+
+<td><?php echo $m["raza"]; ?></td>
+
+<td><?php echo $m["edad"]; ?></td>
+
+<td>
+
+<?php echo $m["estado"]; ?>
+
+</td>
+
+</tr>
+
+<?php
+
+}
+
+}else{
+
+?>
+
+<tr>
+
+<td colspan="6">
+
+No hay mascotas registradas.
+
+</td>
+
+</tr>
+
+<?php
+
+}
+
+?>
+
+</tbody>
+
+</table>
+
+</section>
 </main>
 
 </div>
 
-<script src="js/dashboard.js"></script>
+<script>
+
+const buscador = document.getElementById("buscarMascota");
+
+if(buscador){
+
+buscador.addEventListener("keyup",function(){
+
+let texto=this.value.toLowerCase();
+
+let filas=document.querySelectorAll("tbody tr");
+
+filas.forEach(function(fila){
+
+let contenido=fila.innerText.toLowerCase();
+
+if(contenido.indexOf(texto)>-1){
+
+fila.style.display="";
+
+}else{
+
+fila.style.display="none";
+
+}
+
+});
+
+});
+
+}
+
+</script>
 
 </body>
 

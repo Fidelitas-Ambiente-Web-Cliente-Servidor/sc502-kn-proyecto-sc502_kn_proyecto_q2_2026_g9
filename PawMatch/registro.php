@@ -14,15 +14,52 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $ubicacion = trim($_POST["ubicacion"]);
     $tipoUsuario = $_POST["tipoUsuario"];
 
+    /* FOTO */
+
+    $foto = "perfil.png";
+
+    if (isset($_FILES["foto"]) && $_FILES["foto"]["error"] == 0) {
+
+        $carpeta = "img/usuarios/";
+
+        if (!is_dir($carpeta)) {
+
+            mkdir($carpeta, 0777, true);
+
+        }
+
+        $extension = strtolower(pathinfo($_FILES["foto"]["name"], PATHINFO_EXTENSION));
+
+        $foto = time() . "_" . uniqid() . "." . $extension;
+
+        move_uploaded_file(
+
+            $_FILES["foto"]["tmp_name"],
+
+            $carpeta . $foto
+
+        );
+
+    }
+
     if ($password != $confirmarPassword) {
 
         $mensaje = "Las contraseñas no coinciden.";
 
     } else {
 
-        $consulta = $conexion->prepare("SELECT id_usuario FROM usuarios WHERE correo=?");
+        $consulta = $conexion->prepare(
+
+            "SELECT id_usuario
+             FROM usuarios
+             WHERE correo=?"
+
+        );
+
         $consulta->bind_param("s", $correo);
+
         $consulta->execute();
+
         $consulta->store_result();
 
         if ($consulta->num_rows > 0) {
@@ -33,16 +70,37 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-            $insertar = $conexion->prepare("INSERT INTO usuarios(nombre,correo,contrasena,telefono,ubicacion,tipo_usuario) VALUES(?,?,?,?,?,?)");
+            $insertar = $conexion->prepare(
+
+                "INSERT INTO usuarios
+                (
+                    nombre,
+                    correo,
+                    contrasena,
+                    telefono,
+                    ubicacion,
+                    tipo_usuario,
+                    foto
+                )
+                VALUES
+                (
+                    ?,?,?,?,?,?,?
+                )"
+
+            );
 
             $insertar->bind_param(
-                "ssssss",
+
+                "sssssss",
+
                 $nombre,
                 $correo,
                 $passwordHash,
                 $telefono,
                 $ubicacion,
-                $tipoUsuario
+                $tipoUsuario,
+                $foto
+
             );
 
             if ($insertar->execute()) {
@@ -66,7 +124,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -116,75 +173,140 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <div class="registro-card">
 
-<h1>Crear cuenta PawMatch 🐾</h1>
+<h1>
 
-<p>Únete a nuestra comunidad.</p>
+Crear cuenta PawMatch 🐾
 
-<?php
+</h1>
 
-if($mensaje!=""){
+<p>
 
-    echo "<p id='mensajeRegistro'>$mensaje</p>";
+Únete a nuestra comunidad.
 
-}
+</p>
 
-?>
+<?php if($mensaje!=""){ ?>
 
-<form method="POST" action="">
+<p id="mensajeRegistro">
 
-<label>Nombre completo</label>
+<?php echo $mensaje; ?>
+
+</p>
+
+<?php } ?>
+
+<form
+method="POST"
+action=""
+enctype="multipart/form-data">
+
+<label>
+
+Foto de perfil
+
+</label>
+
+<input
+type="file"
+name="foto"
+accept="image/*">
+
+<label>
+
+Nombre completo
+
+</label>
 
 <input
 type="text"
 name="nombre"
 required>
 
-<label>Correo electrónico</label>
+<label>
+
+Correo electrónico
+
+</label>
 
 <input
 type="email"
 name="correo"
 required>
 
-<label>Contraseña</label>
+<label>
+
+Contraseña
+
+</label>
 
 <input
 type="password"
 name="password"
 required>
 
-<label>Confirmar contraseña</label>
+<label>
+
+Confirmar contraseña
+
+</label>
 
 <input
 type="password"
 name="confirmarPassword"
 required>
 
-<label>Teléfono</label>
+<label>
+
+Teléfono
+
+</label>
 
 <input
 type="text"
 name="telefono">
 
-<label>Ubicación</label>
+<label>
+
+Ubicación
+
+</label>
 
 <input
 type="text"
 name="ubicacion">
 
-<label>Tipo de usuario</label>
+<label>
 
-<select name="tipoUsuario" required>
+Tipo de usuario
 
-<option value="adoptante">Adoptante</option>
+</label>
 
-<option value="rescatista">Rescatista</option>
+<select
+name="tipoUsuario"
+required>
 
-<option value="administrador">Administrador</option>
+<option value="adoptante">
+
+Adoptante
+
+</option>
+
+<option value="rescatista">
+
+Rescatista
+
+</option>
+
+<option value="administrador">
+
+Administrador
+
+</option>
 
 </select>
 
-<button type="submit">
+<button
+type="submit">
 
 Crear cuenta
 

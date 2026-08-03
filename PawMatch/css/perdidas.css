@@ -1,0 +1,261 @@
+/*==========================
+      PÁGINA PERDIDAS
+==========================*/
+
+.perdidas-header{
+
+    width:90%;
+    margin:40px auto;
+
+    text-align:center;
+
+}
+
+.perdidas-header h1{
+
+    color:#2E8B57;
+    font-size:42px;
+    margin-bottom:15px;
+
+}
+
+.perdidas-header p{
+
+    color:#555;
+    font-size:18px;
+
+}
+
+/*==========================
+      FORMULARIO
+==========================*/
+
+.formulario-perdida{
+
+    width:90%;
+    max-width:1000px;
+
+    margin:40px auto;
+
+    background:#fff;
+
+    padding:35px;
+
+    border-radius:15px;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+}
+
+.formulario-perdida h2{
+
+    color:#2E8B57;
+
+    margin-bottom:25px;
+
+    text-align:center;
+
+}
+
+form{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:20px;
+
+}
+
+form label{
+
+    font-weight:bold;
+
+    color:#444;
+
+}
+
+form input,
+form select,
+form textarea{
+
+    width:100%;
+
+    padding:12px;
+
+    border:2px solid #ddd;
+
+    border-radius:10px;
+
+    outline:none;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+form textarea{
+
+    resize:vertical;
+    min-height:120px;
+
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus{
+
+    border-color:#2E8B57;
+
+}
+
+form button{
+
+    grid-column:1 / 3;
+
+    background:#2E8B57;
+
+    color:white;
+
+    border:none;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+form button:hover{
+
+    background:#226843;
+
+}
+
+/*==========================
+      LISTADO
+==========================*/
+
+.lista-perdidas{
+
+    width:90%;
+
+    margin:50px auto;
+
+}
+
+.lista-perdidas h2{
+
+    color:#2E8B57;
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+}
+
+#contenedorPerdidas{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+    gap:30px;
+
+}
+
+.card-perdida{
+
+    background:#fff;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.card-perdida:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.card-perdida img{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+
+}
+
+.card-perdida h3{
+
+    color:#2E8B57;
+
+    padding:20px 20px 10px;
+
+}
+
+.card-perdida p{
+
+    padding:0 20px 10px;
+
+    color:#555;
+
+}
+
+.estado{
+
+    display:inline-block;
+
+    margin:10px 20px 20px;
+
+    padding:8px 18px;
+
+    background:#e53935;
+
+    color:white;
+
+    border-radius:30px;
+
+    font-weight:bold;
+
+}
+
+/*==========================
+      RESPONSIVE
+==========================*/
+
+@media(max-width:768px){
+
+form{
+
+    grid-template-columns:1fr;
+
+}
+
+form button{
+
+    grid-column:1;
+
+}
+
+.perdidas-header h1{
+
+    font-size:32px;
+
+}
+
+}

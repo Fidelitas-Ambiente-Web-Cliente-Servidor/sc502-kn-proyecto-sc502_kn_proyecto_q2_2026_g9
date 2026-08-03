@@ -1,6 +1,91 @@
 <?php
 
 include("config/verificar_sesion.php");
+include("config/conexion.php");
+
+$id_usuario = $_SESSION["id_usuario"];
+
+$stmt = $conexion->prepare("
+SELECT *
+FROM usuarios
+WHERE id_usuario=?
+");
+
+$stmt->bind_param("i",$id_usuario);
+$stmt->execute();
+
+$usuario = $stmt->get_result()->fetch_assoc();
+
+$mensaje="";
+
+if($_SERVER["REQUEST_METHOD"]=="POST"){
+
+    $nombre=$_POST["nombre"];
+    $telefono=$_POST["telefono"];
+    $ubicacion=$_POST["ubicacion"];
+
+    $foto=$usuario["foto"];
+
+    if(isset($_FILES["foto"]) && $_FILES["foto"]["error"]==0){
+
+        $carpeta="img/usuarios/";
+
+        if(!is_dir($carpeta)){
+            mkdir($carpeta,0777,true);
+        }
+
+        $extension=strtolower(pathinfo($_FILES["foto"]["name"],PATHINFO_EXTENSION));
+
+        $foto=time()."_".uniqid().".".$extension;
+
+        move_uploaded_file(
+            $_FILES["foto"]["tmp_name"],
+            $carpeta.$foto
+        );
+
+    }
+
+    $sql="
+    UPDATE usuarios
+    SET
+    nombre=?,
+    telefono=?,
+    ubicacion=?,
+    foto=?
+    WHERE id_usuario=?";
+
+    $stmt=$conexion->prepare($sql);
+
+    $stmt->bind_param(
+        "ssssi",
+        $nombre,
+        $telefono,
+        $ubicacion,
+        $foto,
+        $id_usuario
+    );
+
+    if($stmt->execute()){
+
+        $_SESSION["nombre"]=$nombre;
+        $_SESSION["foto"]=$foto;
+
+        header("Location: perfil.php");
+        exit();
+
+    }
+
+    $stmt=$conexion->prepare("
+    SELECT *
+    FROM usuarios
+    WHERE id_usuario=?");
+
+    $stmt->bind_param("i",$id_usuario);
+    $stmt->execute();
+
+    $usuario=$stmt->get_result()->fetch_assoc();
+
+}
 
 ?>
 <!DOCTYPE html>
@@ -9,14 +94,13 @@ include("config/verificar_sesion.php");
 <head>
 
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>PawMatch | Perfil</title>
 
-    <!-- CSS General -->
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- CSS Perfil -->
     <link rel="stylesheet" href="css/perfil.css">
 
 </head>
@@ -25,59 +109,89 @@ include("config/verificar_sesion.php");
 
 <header>
 
-    <nav class="navbar">
+<nav class="navbar">
 
-        <div class="logo">
-            🐾 PawMatch
-        </div>
+<div class="logo">
 
-        <ul class="menu">
+🐾 PawMatch
 
-            <li>
-                <a href="dashboard.php">
-                    Inicio
-                </a>
-            </li>
+</div>
 
-            <li>
-                <a href="mascotas.php">
-                    Mascotas
-                </a>
-            </li>
+<ul class="menu">
 
-            <li>
-                <a href="perdidas.php">
-                    Perdidas
-                </a>
-            </li>
+<li>
 
-            <li>
-                <a href="encontradas.php">
-                    Encontradas
-                </a>
-            </li>
+<a href="dashboard.php">
 
-            <li>
-                <a href="adopciones.php">
-                    Adopciones
-                </a>
-            </li>
+Inicio
 
-            <li>
-                <a href="mapa.php">
-                    Mapa
-                </a>
-            </li>
+</a>
 
-            <li>
-                <a class="activo" href="perfil.php">
-                    Perfil
-                </a>
-            </li>
+</li>
 
-        </ul>
+<li>
 
-    </nav>
+<a href="perdidas.php">
+
+Perdidas
+
+</a>
+
+</li>
+
+<li>
+
+<a href="encontradas.php">
+
+Encontradas
+
+</a>
+
+</li>
+
+<li>
+
+<a href="adopciones.php">
+
+Adopciones
+
+</a>
+
+</li>
+
+<li>
+
+<a href="compatibilidad.php">
+
+Compatibilidad
+
+</a>
+
+</li>
+
+<li>
+
+<a class="activo" href="perfil.php">
+
+Perfil
+
+</a>
+
+</li>
+
+<li>
+
+<a href="logout.php">
+
+Cerrar sesión
+
+</a>
+
+</li>
+
+</ul>
+
+</nav>
 
 </header>
 
@@ -85,185 +199,288 @@ include("config/verificar_sesion.php");
 
 <section class="perfil-header">
 
-    <div class="foto-perfil">
+<div class="foto-perfil">
 
-        <img
-            src="img/usuarios/perfil.png"
-            alt="Foto de usuario">
+<img
+src="img/usuarios/<?php echo !empty($usuario["foto"]) ? $usuario["foto"] : "perfil.png"; ?>"
+alt="Foto de perfil">
 
-    </div>
+</div>
 
-    <div class="datos-principales">
+<div class="datos-principales">
 
-        <h1>
-            Guillermo Salazar
-        </h1>
+<h1>
 
-        <p>
-            👤 Usuario adoptante
-        </p>
+<?php echo htmlspecialchars($usuario["nombre"]); ?>
 
-        <p>
-            📍 Costa Rica
-        </p>
+</h1>
 
-    </div>
+<p>
+
+👤 <?php echo ucfirst(htmlspecialchars($usuario["tipo_usuario"])); ?>
+
+</p>
+
+<p>
+
+📍 <?php echo htmlspecialchars($usuario["ubicacion"]); ?>
+
+</p>
+
+</div>
 
 </section>
 
 <section class="informacion">
 
-    <h2>
-        Información personal
-    </h2>
+<h2>
 
-    <form id="formPerfil">
+Información personal
 
-        <label for="nombre">
-            Nombre completo
-        </label>
+</h2>
 
-        <input
-            type="text"
-            id="nombre"
-            value="Guillermo Salazar">
+<?php if($mensaje!=""){ ?>
 
-        <label for="correo">
-            Correo electrónico
-        </label>
+<p style="background:#d4edda;padding:12px;border-radius:8px;color:#155724;">
 
-        <input
-            type="email"
-            id="correo"
-            value="correo@email.com">
+<?php echo $mensaje; ?>
 
-        <label for="telefono">
-            Teléfono
-        </label>
+</p>
 
-        <input
-            type="tel"
-            id="telefono"
-            placeholder="8888-8888">
+<?php } ?>
 
-        <label for="ubicacion">
-            Ubicación
-        </label>
+<form
+id="formPerfil"
+method="POST"
+enctype="multipart/form-data">
 
-        <input
-            type="text"
-            id="ubicacion"
-            value="Costa Rica">
+<label>
 
-        <label for="tipoUsuario">
-            Tipo de usuario
-        </label>
+Foto de perfil
 
-        <select id="tipoUsuario">
+</label>
 
-            <option>
-                Adoptante
-            </option>
+<input
+type="file"
+name="foto"
+accept="image/*">
 
-            <option>
-                Rescatista
-            </option>
+<label>
 
-        </select>
+Nombre completo
 
-        <button type="submit">
+</label>
 
-            Guardar cambios
+<input
+type="text"
+name="nombre"
+value="<?php echo htmlspecialchars($usuario["nombre"]); ?>">
 
-        </button>
+<label>
 
-    </form>
+Correo electrónico
+
+</label>
+
+<input
+type="email"
+value="<?php echo htmlspecialchars($usuario["correo"]); ?>"
+disabled>
+
+<label>
+
+Teléfono
+
+</label>
+
+<input
+type="text"
+name="telefono"
+value="<?php echo htmlspecialchars($usuario["telefono"]); ?>">
+
+<label>
+
+Ubicación
+
+</label>
+
+<input
+type="text"
+name="ubicacion"
+value="<?php echo htmlspecialchars($usuario["ubicacion"]); ?>">
+
+<label>
+
+Tipo de usuario
+
+</label>
+
+<input
+type="text"
+value="<?php echo ucfirst(htmlspecialchars($usuario["tipo_usuario"])); ?>"
+disabled>
+
+<button type="submit">
+
+Guardar cambios
+
+</button>
+
+</form>
 
 </section>
-
 <section class="mis-mascotas">
 
-    <h2>
-        Mis mascotas
-    </h2>
+<h2>
 
-    <div class="contenedor-tarjetas">
+Mis mascotas
 
-        <div class="card">
+</h2>
 
-            <img
-                src="img/mascotas/perro1.jpg"
-                alt="Mascota">
+<div class="contenedor-tarjetas">
 
-            <h3>
-                Luna
-            </h3>
+<?php
 
-            <p>
-                🐕 Labrador
-            </p>
+$stmt = $conexion->prepare("
+SELECT *
+FROM mascotas
+WHERE id_usuario=?
+ORDER BY fecha_publicacion DESC
+");
 
-            <p>
-                Estado:
-                Disponible
-            </p>
+$stmt->bind_param("i",$id_usuario);
+$stmt->execute();
 
-            <button>
-                Ver mascota
-            </button>
+$resultado = $stmt->get_result();
 
-        </div>
+if($resultado->num_rows>0){
 
-        <div class="card">
+while($m=$resultado->fetch_assoc()){
 
-            <img
-                src="img/mascotas/gato1.jpg"
-                alt="Mascota">
+?>
 
-            <h3>
-                Milo
-            </h3>
+<div class="card">
 
-            <p>
-                🐈 Gato criollo
-            </p>
+<?php
 
-            <p>
-                Estado:
-                Adoptado
-            </p>
+if(!empty($m["imagen"])){
 
-            <button>
-                Ver mascota
-            </button>
+?>
 
-        </div>
+<img
+src="img/mascotas/<?php echo htmlspecialchars($m["imagen"]); ?>"
+alt="<?php echo htmlspecialchars($m["nombre"]); ?>">
 
-    </div>
+<?php
+
+}else{
+
+?>
+
+<img
+src="img/mascotas/default.jpg"
+alt="Mascota">
+
+<?php
+
+}
+
+?>
+
+<h3>
+
+<?php echo htmlspecialchars($m["nombre"]); ?>
+
+</h3>
+
+<p>
+
+🐾 <?php echo htmlspecialchars($m["especie"]); ?>
+
+</p>
+
+<p>
+
+<?php echo htmlspecialchars($m["raza"]); ?>
+
+</p>
+
+<p>
+
+Estado:
+<strong>
+
+<?php echo htmlspecialchars($m["estado"]); ?>
+
+</strong>
+
+</p>
+
+</div>
+
+<?php
+
+}
+
+}else{
+
+?>
+
+<p>
+
+Todavía no has registrado mascotas.
+
+</p>
+
+<?php
+
+}
+
+?>
+
+</div>
 
 </section>
 
 <section class="actividad">
 
-    <h2>
-        Actividad reciente
-    </h2>
+<h2>
 
-    <ul>
+Información de la cuenta
 
-        <li>
-            ✅ Solicitud de adopción enviada para Max
-        </li>
+</h2>
 
-        <li>
-            📍 Reportaste una mascota perdida
-        </li>
+<ul>
 
-        <li>
-            ❤️ Agregaste una mascota favorita
-        </li>
+<li>
 
-    </ul>
+📧
+<?php echo htmlspecialchars($usuario["correo"]); ?>
+
+</li>
+
+<li>
+
+📱
+<?php echo htmlspecialchars($usuario["telefono"]); ?>
+
+</li>
+
+<li>
+
+📍
+<?php echo htmlspecialchars($usuario["ubicacion"]); ?>
+
+</li>
+
+<li>
+
+👤
+<?php echo ucfirst(htmlspecialchars($usuario["tipo_usuario"])); ?>
+
+</li>
+
+</ul>
 
 </section>
 
@@ -271,14 +488,13 @@ include("config/verificar_sesion.php");
 
 <footer>
 
-    <p>
-        © 2026 PawMatch |
-        Plataforma de rescate y adopción animal
-    </p>
+<p>
+
+© 2026 PawMatch | Plataforma de rescate y adopción animal
+
+</p>
 
 </footer>
-
-<script src="js/app.js"></script>
 
 </body>
 

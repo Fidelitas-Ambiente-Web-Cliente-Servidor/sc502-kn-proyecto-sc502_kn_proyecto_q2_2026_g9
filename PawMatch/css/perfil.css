@@ -1,0 +1,361 @@
+/*==========================
+        PERFIL
+==========================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/*==========================
+      ENCABEZADO
+==========================*/
+
+.perfil-header{
+
+    width:90%;
+    margin:40px auto;
+
+    background:#fff;
+
+    border-radius:15px;
+
+    padding:35px;
+
+    display:flex;
+    align-items:center;
+    gap:30px;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+}
+
+.foto-perfil{
+
+    flex-shrink:0;
+
+}
+
+.foto-perfil img{
+
+    width:170px;
+    height:170px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:5px solid #2E8B57;
+
+}
+
+.datos-principales{
+
+    flex:1;
+
+}
+
+.datos-principales h1{
+
+    color:#2E8B57;
+
+    font-size:40px;
+
+    margin-bottom:15px;
+
+}
+
+.datos-principales p{
+
+    font-size:18px;
+
+    margin-bottom:10px;
+
+}
+
+/*==========================
+      SECCIONES
+==========================*/
+
+.informacion,
+.mis-mascotas,
+.actividad{
+
+    width:90%;
+    margin:35px auto;
+
+    background:#fff;
+
+    padding:35px;
+
+    border-radius:15px;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+}
+
+.informacion h2,
+.mis-mascotas h2,
+.actividad h2{
+
+    color:#2E8B57;
+
+    margin-bottom:25px;
+
+    font-size:30px;
+
+}
+
+/*==========================
+      FORMULARIO
+==========================*/
+
+#formPerfil{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:20px;
+
+}
+
+#formPerfil label{
+
+    display:block;
+
+    font-weight:bold;
+
+    margin-bottom:8px;
+
+    color:#444;
+
+}
+
+#formPerfil input,
+#formPerfil select{
+
+    width:100%;
+
+    padding:14px;
+
+    border:2px solid #ddd;
+
+    border-radius:10px;
+
+    outline:none;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+#formPerfil input:focus,
+#formPerfil select:focus{
+
+    border-color:#2E8B57;
+
+}
+
+#formPerfil button{
+
+    grid-column:1 / 3;
+
+    background:#2E8B57;
+
+    color:white;
+
+    border:none;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+#formPerfil button:hover{
+
+    background:#226843;
+
+}
+
+/*==========================
+      MASCOTAS
+==========================*/
+
+.contenedor-tarjetas{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+
+    gap:25px;
+
+}
+
+.card{
+
+    background:white;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.card img{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+
+}
+
+.card h3{
+
+    color:#2E8B57;
+
+    padding:20px 20px 10px;
+
+}
+
+.card p{
+
+    padding:0 20px 10px;
+
+}
+
+.card button{
+
+    margin:15px 20px 20px;
+
+    width:calc(100% - 40px);
+
+    background:#2E8B57;
+
+    color:white;
+
+    border:none;
+
+    padding:12px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.card button:hover{
+
+    background:#226843;
+
+}
+
+/*==========================
+      ACTIVIDAD
+==========================*/
+
+.actividad ul{
+
+    list-style:none;
+
+}
+
+.actividad li{
+
+    padding:15px 0;
+
+    border-bottom:1px solid #eee;
+
+    font-size:17px;
+
+}
+
+.actividad li:last-child{
+
+    border-bottom:none;
+
+}
+
+/*==========================
+      RESPONSIVE
+==========================*/
+
+@media(max-width:900px){
+
+.perfil-header{
+
+    flex-direction:column;
+
+    text-align:center;
+
+}
+
+#formPerfil{
+
+    grid-template-columns:1fr;
+
+}
+
+#formPerfil button{
+
+    grid-column:1;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.perfil-header{
+
+    padding:25px;
+
+}
+
+.foto-perfil img{
+
+    width:130px;
+
+    height:130px;
+
+}
+
+.datos-principales h1{
+
+    font-size:30px;
+
+}
+
+.informacion,
+.mis-mascotas,
+.actividad{
+
+    padding:20px;
+
+}
+
+}

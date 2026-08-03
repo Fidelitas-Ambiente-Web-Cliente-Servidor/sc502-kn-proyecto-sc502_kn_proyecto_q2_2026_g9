@@ -11,7 +11,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $correo = trim($_POST["correo"]);
     $password = $_POST["password"];
 
-    $consulta = $conexion->prepare("SELECT id_usuario, nombre, correo, contrasena, tipo_usuario FROM usuarios WHERE correo=?");
+    $consulta = $conexion->prepare("
+        SELECT
+            id_usuario,
+            nombre,
+            correo,
+            contrasena,
+            tipo_usuario,
+            foto
+        FROM usuarios
+        WHERE correo=?
+    ");
+
     $consulta->bind_param("s", $correo);
     $consulta->execute();
 
@@ -27,6 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION["nombre"] = $usuario["nombre"];
             $_SESSION["correo"] = $usuario["correo"];
             $_SESSION["tipo_usuario"] = $usuario["tipo_usuario"];
+            $_SESSION["foto"] = $usuario["foto"];
 
             header("Location: dashboard.php");
             exit();
@@ -54,16 +66,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <head>
 
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Iniciar Sesión | PawMatch</title>
+<title>Iniciar Sesión | PawMatch</title>
 
-    <link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="css/login.css">
 
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
 </head>
 
@@ -71,77 +83,77 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <div class="login-container">
 
-    <div class="logo">
+<div class="logo">
 
-        <i class="fa-solid fa-paw"></i>
+<i class="fa-solid fa-paw"></i>
 
-        <h1>PawMatch</h1>
+<h1>PawMatch</h1>
 
-        <p>Inicia sesión para continuar</p>
+<p>Inicia sesión para continuar</p>
 
-    </div>
+</div>
 
-    <?php if($mensaje!=""){ ?>
+<?php if($mensaje!=""){ ?>
 
-        <div class="error" style="display:block;">
+<div class="error" style="display:block;">
 
-            <?php echo $mensaje; ?>
+<?php echo $mensaje; ?>
 
-        </div>
+</div>
 
-    <?php } ?>
+<?php } ?>
 
-    <form method="POST" action="">
+<form method="POST" action="">
 
-        <div class="campo">
+<div class="campo">
 
-            <label>Correo Electrónico</label>
+<label>Correo Electrónico</label>
 
-            <input
-                type="email"
-                name="correo"
-                placeholder="correo@ejemplo.com"
-                required>
+<input
+type="email"
+name="correo"
+placeholder="correo@ejemplo.com"
+required>
 
-        </div>
+</div>
 
-        <div class="campo">
+<div class="campo">
 
-            <label>Contraseña</label>
+<label>Contraseña</label>
 
-            <input
-                type="password"
-                name="password"
-                placeholder="********"
-                required>
+<input
+type="password"
+name="password"
+placeholder="********"
+required>
 
-        </div>
+</div>
 
-        <button type="submit">
+<button type="submit">
 
-            <i class="fa-solid fa-right-to-bracket"></i>
+<i class="fa-solid fa-right-to-bracket"></i>
 
-            Iniciar Sesión
+Iniciar Sesión
 
-        </button>
+</button>
 
-    </form>
+</form>
 
-    <div class="links">
+<div class="links">
 
-        <a href="registro.php">
+<a href="registro.php">
 
-            Crear Cuenta
+Crear Cuenta
 
-        </a>
+</a>
 
-        <a href="index.php">
+<a href="index.php">
 
-            Volver al Inicio
+Volver al Inicio
 
-        </a>
+</a>
 
-    </div>
+</div>
 
 </div>
 
