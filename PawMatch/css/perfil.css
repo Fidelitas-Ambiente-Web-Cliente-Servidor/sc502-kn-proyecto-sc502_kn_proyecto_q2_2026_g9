@@ -9,6 +9,71 @@
     font-family:Arial, Helvetica, sans-serif;
 }
 
+body{
+
+    background:#f5f7fb;
+
+}
+
+/*==========================
+      TARJETAS RESUMEN
+==========================*/
+
+.perfil-cards{
+
+    width:90%;
+
+    max-width:1400px;
+
+    margin:40px auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(4,minmax(220px,1fr));
+
+    gap:25px;
+
+}
+
+.perfil-cards .card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    text-align:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.perfil-cards .card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.perfil-cards .card h3{
+
+    color:#2E8B57;
+
+    font-size:22px;
+
+    margin-bottom:12px;
+
+}
+
+.perfil-cards .card h2{
+
+    font-size:42px;
+
+    color:#222;
+
+}
 /*==========================
       ENCABEZADO
 ==========================*/
@@ -16,19 +81,24 @@
 .perfil-header{
 
     width:90%;
-    margin:40px auto;
+
+    max-width:1400px;
+
+    margin:35px auto;
 
     background:#fff;
 
-    border-radius:15px;
+    border-radius:20px;
 
     padding:35px;
 
     display:flex;
-    align-items:center;
-    gap:30px;
 
-    box-shadow:0 10px 20px rgba(0,0,0,.08);
+    align-items:center;
+
+    gap:35px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
 
 }
 
@@ -40,14 +110,17 @@
 
 .foto-perfil img{
 
-    width:170px;
-    height:170px;
+    width:180px;
+
+    height:180px;
 
     border-radius:50%;
 
     object-fit:cover;
 
-    border:5px solid #2E8B57;
+    border:6px solid #2E8B57;
+
+    box-shadow:0 8px 20px rgba(46,139,87,.25);
 
 }
 
@@ -61,7 +134,7 @@
 
     color:#2E8B57;
 
-    font-size:40px;
+    font-size:42px;
 
     margin-bottom:15px;
 
@@ -71,10 +144,17 @@
 
     font-size:18px;
 
+    color:#555;
+
     margin-bottom:10px;
 
-}
+    display:flex;
 
+    align-items:center;
+
+    gap:8px;
+
+}
 /*==========================
       SECCIONES
 ==========================*/
@@ -84,15 +164,18 @@
 .actividad{
 
     width:90%;
+
+    max-width:1400px;
+
     margin:35px auto;
 
     background:#fff;
 
+    border-radius:20px;
+
     padding:35px;
 
-    border-radius:15px;
-
-    box-shadow:0 10px 20px rgba(0,0,0,.08);
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
 
 }
 
@@ -102,12 +185,15 @@
 
     color:#2E8B57;
 
-    margin-bottom:25px;
-
     font-size:30px;
 
-}
+    margin-bottom:30px;
 
+    padding-bottom:10px;
+
+    border-bottom:3px solid #2E8B57;
+
+}
 /*==========================
       FORMULARIO
 ==========================*/
@@ -118,7 +204,7 @@
 
     grid-template-columns:repeat(2,1fr);
 
-    gap:20px;
+    gap:22px;
 
 }
 
@@ -128,9 +214,9 @@
 
     font-weight:bold;
 
-    margin-bottom:8px;
+    color:#555;
 
-    color:#444;
+    margin-bottom:8px;
 
 }
 
@@ -145,11 +231,13 @@
 
     border-radius:10px;
 
-    outline:none;
-
     font-size:16px;
 
+    outline:none;
+
     transition:.3s;
+
+    background:#fff;
 
 }
 
@@ -158,23 +246,35 @@
 
     border-color:#2E8B57;
 
+    box-shadow:0 0 8px rgba(46,139,87,.20);
+
+}
+
+#formPerfil input:disabled{
+
+    background:#f3f3f3;
+
+    color:#777;
+
 }
 
 #formPerfil button{
 
     grid-column:1 / 3;
 
-    background:#2E8B57;
-
-    color:white;
+    padding:16px;
 
     border:none;
 
-    padding:15px;
-
     border-radius:10px;
 
+    background:#2E8B57;
+
+    color:#fff;
+
     font-size:17px;
+
+    font-weight:bold;
 
     cursor:pointer;
 
@@ -184,45 +284,46 @@
 
 #formPerfil button:hover{
 
-    background:#226843;
+    background:#236b45;
+
+    transform:translateY(-2px);
 
 }
-
 /*==========================
-      MASCOTAS
+      TARJETAS MASCOTAS
 ==========================*/
 
 .contenedor-tarjetas{
 
     display:grid;
 
-    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
 
-    gap:25px;
+    gap:30px;
 
 }
 
-.card{
+.contenedor-tarjetas .card{
 
-    background:white;
+    background:#fff;
 
-    border-radius:15px;
+    border-radius:18px;
 
     overflow:hidden;
 
-    box-shadow:0 10px 20px rgba(0,0,0,.08);
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
 
     transition:.3s;
 
 }
 
-.card:hover{
+.contenedor-tarjetas .card:hover{
 
-    transform:translateY(-6px);
+    transform:translateY(-8px);
 
 }
 
-.card img{
+.contenedor-tarjetas .card img{
 
     width:100%;
 
@@ -232,50 +333,34 @@
 
 }
 
-.card h3{
+.contenedor-tarjetas .card h3{
 
     color:#2E8B57;
+
+    font-size:24px;
 
     padding:20px 20px 10px;
 
 }
 
-.card p{
+.contenedor-tarjetas .card p{
 
-    padding:0 20px 10px;
+    padding:5px 20px;
 
-}
+    color:#555;
 
-.card button{
-
-    margin:15px 20px 20px;
-
-    width:calc(100% - 40px);
-
-    background:#2E8B57;
-
-    color:white;
-
-    border:none;
-
-    padding:12px;
-
-    border-radius:8px;
-
-    cursor:pointer;
-
-    transition:.3s;
+    line-height:1.5;
 
 }
 
-.card button:hover{
+.contenedor-tarjetas .card strong{
 
-    background:#226843;
+    color:#222;
 
 }
 
 /*==========================
-      ACTIVIDAD
+        ACTIVIDAD
 ==========================*/
 
 .actividad ul{
@@ -286,9 +371,9 @@
 
 .actividad li{
 
-    padding:15px 0;
+    padding:16px 0;
 
-    border-bottom:1px solid #eee;
+    border-bottom:1px solid #ececec;
 
     font-size:17px;
 
@@ -301,8 +386,44 @@
 }
 
 /*==========================
+      MENSAJES
+==========================*/
+
+.mensaje{
+
+    width:90%;
+
+    max-width:1400px;
+
+    margin:25px auto;
+
+    background:#d4edda;
+
+    color:#155724;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+    text-align:center;
+
+}
+
+/*==========================
       RESPONSIVE
 ==========================*/
+
+@media(max-width:1100px){
+
+.perfil-cards{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+}
 
 @media(max-width:900px){
 
@@ -328,7 +449,23 @@
 
 }
 
+@media(max-width:700px){
+
+.contenedor-tarjetas{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
 @media(max-width:600px){
+
+.perfil-cards{
+
+    grid-template-columns:1fr;
+
+}
 
 .perfil-header{
 
@@ -338,9 +475,9 @@
 
 .foto-perfil img{
 
-    width:130px;
+    width:140px;
 
-    height:130px;
+    height:140px;
 
 }
 
@@ -355,6 +492,14 @@
 .actividad{
 
     padding:20px;
+
+}
+
+.informacion h2,
+.mis-mascotas h2,
+.actividad h2{
+
+    font-size:26px;
 
 }
 

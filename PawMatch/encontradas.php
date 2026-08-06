@@ -39,89 +39,19 @@ PawMatch
 
 <ul>
 
-<li>
+<li><a href="dashboard.php"><i class="fa-solid fa-house"></i> Dashboard</a></li>
 
-<a href="dashboard.php">
+<li><a href="perdidas.php"><i class="fa-solid fa-triangle-exclamation"></i> Perdidas</a></li>
 
-<i class="fa-solid fa-house"></i>
+<li><a href="encontradas.php" class="activo"><i class="fa-solid fa-location-dot"></i> Encontradas</a></li>
 
-Dashboard
+<li><a href="adopciones.php"><i class="fa-solid fa-heart"></i> Adopciones</a></li>
 
-</a>
+<li><a href="compatibilidad.php"><i class="fa-solid fa-handshake"></i> Compatibilidad</a></li>
 
-</li>
+<li><a href="historia.php"><i class="fa-solid fa-clock-rotate-left"></i> Historial</a></li>
 
-<li>
-
-<a href="perdidas.php">
-
-<i class="fa-solid fa-triangle-exclamation"></i>
-
-Perdidas
-
-</a>
-
-</li>
-
-<li>
-
-<a href="encontradas.php" class="activo">
-
-<i class="fa-solid fa-location-dot"></i>
-
-Encontradas
-
-</a>
-
-</li>
-
-<li>
-
-<a href="adopciones.php">
-
-<i class="fa-solid fa-heart"></i>
-
-Adopciones
-
-</a>
-
-</li>
-
-<li>
-
-<a href="compatibilidad.php">
-
-<i class="fa-solid fa-handshake"></i>
-
-Compatibilidad
-
-</a>
-
-</li>
-
-<li>
-
-<a href="historia.php">
-
-<i class="fa-solid fa-clock-rotate-left"></i>
-
-Historial
-
-</a>
-
-</li>
-
-<li>
-
-<a href="perfil.php">
-
-<i class="fa-solid fa-user"></i>
-
-Perfil
-
-</a>
-
-</li>
+<li><a href="perfil.php"><i class="fa-solid fa-user"></i> Perfil</a></li>
 
 <?php if($_SESSION["tipo_usuario"]=="administrador"){ ?>
 
@@ -163,6 +93,26 @@ Mascotas Encontradas
 
 </h1>
 
+<?php if(isset($_GET["mensaje"]) && $_GET["mensaje"]=="encontrada"){ ?>
+
+<div style="background:#d4edda;color:#155724;padding:15px;border-radius:10px;margin-bottom:20px;font-weight:bold;">
+
+✅ La mascota fue marcada como encontrada correctamente.
+
+</div>
+
+<?php } ?>
+
+<?php if(isset($_GET["mensaje"]) && $_GET["mensaje"]=="reunida"){ ?>
+
+<div style="background:#d1ecf1;color:#0c5460;padding:15px;border-radius:10px;margin-bottom:20px;font-weight:bold;">
+
+🏠 La mascota fue reunida con su familia.
+
+</div>
+
+<?php } ?>
+
 <section class="cards">
 
 <div class="card">
@@ -175,9 +125,11 @@ Mascotas Encontradas
 
 <?php
 
-$r=$conexion->query("SELECT COUNT(*) total
+$r=$conexion->query("
+SELECT COUNT(*) total
 FROM mascotas
-WHERE estado='Encontrada'");
+WHERE estado='Encontrada'
+");
 
 echo $r->fetch_assoc()["total"];
 
@@ -189,7 +141,7 @@ echo $r->fetch_assoc()["total"];
 
 <div class="card">
 
-<i class="fa-solid fa-location-dot"></i>
+<i class="fa-solid fa-triangle-exclamation"></i>
 
 <h3>Reportes Activos</h3>
 
@@ -197,9 +149,11 @@ echo $r->fetch_assoc()["total"];
 
 <?php
 
-$r=$conexion->query("SELECT COUNT(*) total
+$r=$conexion->query("
+SELECT COUNT(*) total
 FROM mascotas
-WHERE estado='Encontrada'");
+WHERE estado='Perdida'
+");
 
 echo $r->fetch_assoc()["total"];
 
@@ -211,7 +165,7 @@ echo $r->fetch_assoc()["total"];
 
 <div class="card">
 
-<i class="fa-solid fa-circle-check"></i>
+<i class="fa-solid fa-house"></i>
 
 <h3>Reunidas</h3>
 
@@ -219,9 +173,11 @@ echo $r->fetch_assoc()["total"];
 
 <?php
 
-$r=$conexion->query("SELECT COUNT(*) total
+$r=$conexion->query("
+SELECT COUNT(*) total
 FROM mascotas
-WHERE estado='Reunida'");
+WHERE estado='Reunida'
+");
 
 echo $r->fetch_assoc()["total"];
 
@@ -281,19 +237,12 @@ placeholder="Buscar mascota encontrada...">
 <tr>
 
 <th>Foto</th>
-
 <th>Nombre</th>
-
 <th>Especie</th>
-
 <th>Raza</th>
-
 <th>Lugar</th>
-
 <th>Fecha</th>
-
 <th>Estado</th>
-
 <th>Acción</th>
 
 </tr>
@@ -301,110 +250,142 @@ placeholder="Buscar mascota encontrada...">
 </thead>
 
 <tbody>
-    <?php
+    <tbody>
 
-$sql = "SELECT *
-        FROM mascotas
-        WHERE estado='Encontrada'
-        ORDER BY fecha_publicacion DESC";
+<?php
+
+$sql = "
+SELECT *
+FROM mascotas
+WHERE estado='Encontrada'
+ORDER BY fecha_publicacion DESC
+";
 
 $resultado = $conexion->query($sql);
 
-if($resultado->num_rows > 0){
+if($resultado->num_rows>0){
 
-    while($fila = $resultado->fetch_assoc()){
+while($fila=$resultado->fetch_assoc()){
 
 ?>
 
 <tr>
 
-    <td>
+<td>
 
-        <?php if($fila["imagen"]!=""){ ?>
+<?php if(!empty($fila["imagen"])){ ?>
 
-            <img
-            src="img/mascotas/<?php echo $fila["imagen"]; ?>"
-            alt="<?php echo $fila["nombre"]; ?>"
-            width="80"
-            style="border-radius:10px;">
+<img
+src="img/mascotas/<?php echo htmlspecialchars($fila["imagen"]); ?>"
+width="90"
+height="90"
+style="object-fit:cover;border-radius:10px;">
 
-        <?php }else{ ?>
+<?php }else{ ?>
 
-            Sin imagen
+Sin imagen
 
-        <?php } ?>
+<?php } ?>
 
-    </td>
+</td>
 
-    <td>
+<td>
 
-        <?php echo $fila["nombre"]; ?>
+<?php echo htmlspecialchars($fila["nombre"]); ?>
 
-    </td>
+</td>
 
-    <td>
+<td>
 
-        <?php echo $fila["especie"]; ?>
+<?php echo htmlspecialchars($fila["especie"]); ?>
 
-    </td>
+</td>
 
-    <td>
+<td>
 
-        <?php echo $fila["raza"]; ?>
+<?php echo htmlspecialchars($fila["raza"]); ?>
 
-    </td>
+</td>
 
-    <td>
+<td>
 
-        <?php echo $fila["ubicacion"]; ?>
+<?php echo htmlspecialchars($fila["ubicacion"]); ?>
 
-    </td>
+</td>
 
-    <td>
+<td>
 
-        <?php echo $fila["fecha_publicacion"]; ?>
+<?php echo htmlspecialchars($fila["fecha_publicacion"]); ?>
 
-    </td>
+</td>
 
-    <td>
+<td>
 
-        <span class="estado">
+<span class="estado">
 
-            <?php echo $fila["estado"]; ?>
+<?php echo htmlspecialchars($fila["estado"]); ?>
 
-        </span>
+</span>
 
-    </td>
+</td>
 
-    <td>
+<td>
 
-    <?php if($_SESSION["tipo_usuario"]=="administrador" || $_SESSION["tipo_usuario"]=="rescatista"){ ?>
+<?php
 
-        <a
-        class="btn"
-        href="registrar_encontrada.php?id=<?php echo $fila["id_mascota"]; ?>">
+if(
+$_SESSION["tipo_usuario"]=="administrador" ||
+$_SESSION["tipo_usuario"]=="rescatista"
+){
 
-            Editar
+?>
 
-        </a>
+<div style="display:flex;gap:8px;flex-wrap:wrap;">
 
-    <?php }else{ ?>
+<a
+href="editar_encontrada.php?id=<?php echo $fila["id_mascota"]; ?>"
+class="btn">
 
-        <button class="btn">
+✏️ Editar
 
-            Contactar
+</a>
 
-        </button>
+<a
+href="marcar_reunida.php?id=<?php echo $fila["id_mascota"]; ?>"
+class="btn"
+onclick="return confirm('¿Marcar esta mascota como reunida con su familia?');">
 
-    <?php } ?>
+🏠 Reunida
 
-    </td>
+</a>
+
+</div>
+
+<?php
+
+}else{
+
+?>
+
+<button class="btn">
+
+📞 Contactar
+
+</button>
+
+<?php
+
+}
+
+?>
+
+</td>
 
 </tr>
 
 <?php
 
-    }
+}
 
 }else{
 
@@ -412,11 +393,11 @@ if($resultado->num_rows > 0){
 
 <tr>
 
-    <td colspan="8" style="text-align:center;padding:30px;">
+<td colspan="8" style="text-align:center;padding:30px;">
 
-        No hay mascotas encontradas registradas.
+No hay mascotas encontradas registradas.
 
-    </td>
+</td>
 
 </tr>
 
@@ -427,7 +408,6 @@ if($resultado->num_rows > 0){
 ?>
 
 </tbody>
-
 </table>
 
 </section>

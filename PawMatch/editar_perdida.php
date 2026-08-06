@@ -11,16 +11,16 @@ if(!isset($_GET["id"])){
 }
 
 $id = intval($_GET["id"]);
-$id_usuario = $_SESSION["id_usuario"];
+
+// Buscar la mascota
 
 $stmt = $conexion->prepare("
 SELECT *
 FROM mascotas
 WHERE id_mascota=?
-AND id_usuario=?
 ");
 
-$stmt->bind_param("ii",$id,$id_usuario);
+$stmt->bind_param("i",$id);
 $stmt->execute();
 
 $resultado = $stmt->get_result();
@@ -34,44 +34,61 @@ if($resultado->num_rows==0){
 
 $mascota = $resultado->fetch_assoc();
 
-if($_SERVER["REQUEST_METHOD"]=="POST"){
+// Verificar permisos
 
-    $nombre = $_POST["nombre"];
-    $raza = $_POST["raza"];
-    $edad = $_POST["edad"];
-    $ubicacion = $_POST["ubicacion"];
-    $descripcion = $_POST["descripcion"];
+if(
 
-    $stmt = $conexion->prepare("
-    UPDATE mascotas
-    SET
-    nombre=?,
-    raza=?,
-    edad=?,
-    ubicacion=?,
-    descripcion=?
-    WHERE id_mascota=?
-    AND id_usuario=?
-    ");
+    $mascota["id_usuario"] != $_SESSION["id_usuario"] &&
+    $_SESSION["tipo_usuario"] != "administrador" &&
+    $_SESSION["tipo_usuario"] != "rescatista"
 
-    $stmt->bind_param(
-        "sssssii",
-        $nombre,
-        $raza,
-        $edad,
-        $ubicacion,
-        $descripcion,
-        $id,
-        $id_usuario
-    );
-
-    $stmt->execute();
+){
 
     header("Location: perdidas.php");
     exit();
 
 }
+
+if($_SERVER["REQUEST_METHOD"]=="POST"){
+
+    $nombre = trim($_POST["nombre"]);
+    $raza = trim($_POST["raza"]);
+    $edad = trim($_POST["edad"]);
+    $ubicacion = trim($_POST["ubicacion"]);
+    $descripcion = trim($_POST["descripcion"]);
+
+    $stmt = $conexion->prepare("
+    UPDATE mascotas
+    SET
+        nombre=?,
+        raza=?,
+        edad=?,
+        ubicacion=?,
+        descripcion=?
+    WHERE id_mascota=?
+    ");
+
+    $stmt->bind_param(
+        "sssssi",
+        $nombre,
+        $raza,
+        $edad,
+        $ubicacion,
+        $descripcion,
+        $id
+    );
+
+    if($stmt->execute()){
+
+        header("Location: perdidas.php?mensaje=editado");
+        exit();
+
+    }
+
+}
+
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -84,7 +101,6 @@ if($_SERVER["REQUEST_METHOD"]=="POST"){
 <title>Editar Reporte | PawMatch</title>
 
 <link rel="stylesheet" href="css/style.css">
-
 <link rel="stylesheet" href="css/perdidas.css">
 
 </head>
@@ -111,6 +127,8 @@ if($_SERVER["REQUEST_METHOD"]=="POST"){
 
 <li><a href="adopciones.php">Adopciones</a></li>
 
+<li><a href="compatibilidad.php">Compatibilidad</a></li>
+
 <li><a href="perfil.php">Perfil</a></li>
 
 <li><a href="logout.php">Cerrar sesión</a></li>
@@ -127,9 +145,15 @@ if($_SERVER["REQUEST_METHOD"]=="POST"){
 
 <h2>
 
-Editar reporte
+✏️ Editar reporte de mascota perdida
 
 </h2>
+
+<p style="margin-bottom:20px;color:#666;">
+
+Actualiza la información del reporte y guarda los cambios.
+
+</p>
 
 <form method="POST">
 
@@ -189,20 +213,24 @@ Descripción
 name="descripcion"
 rows="5"><?php echo htmlspecialchars($mascota["descripcion"]); ?></textarea>
 
+<div style="display:flex;gap:15px;margin-top:25px;flex-wrap:wrap;">
+
 <button type="submit">
 
-Guardar cambios
+💾 Guardar cambios
 
 </button>
 
 <a
 href="perdidas.php"
 class="btn"
-style="display:inline-block;margin-top:15px;text-decoration:none;">
+style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">
 
-Cancelar
+↩ Volver
 
 </a>
+
+</div>
 
 </form>
 

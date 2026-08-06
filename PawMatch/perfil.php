@@ -5,6 +5,10 @@ include("config/conexion.php");
 
 $id_usuario = $_SESSION["id_usuario"];
 
+/*=========================
+  DATOS DEL USUARIO
+=========================*/
+
 $stmt = $conexion->prepare("
 SELECT *
 FROM usuarios
@@ -16,7 +20,69 @@ $stmt->execute();
 
 $usuario = $stmt->get_result()->fetch_assoc();
 
-$mensaje="";
+$mensaje = "";
+
+/*=========================
+  ESTADÍSTICAS
+=========================*/
+
+// Mascotas registradas
+
+$stmt = $conexion->prepare("
+SELECT COUNT(*) total
+FROM mascotas
+WHERE id_usuario=?
+");
+
+$stmt->bind_param("i",$id_usuario);
+$stmt->execute();
+
+$totalMascotas = $stmt->get_result()->fetch_assoc()["total"];
+
+// Mascotas perdidas
+
+$stmt = $conexion->prepare("
+SELECT COUNT(*) total
+FROM mascotas
+WHERE id_usuario=?
+AND estado='Perdida'
+");
+
+$stmt->bind_param("i",$id_usuario);
+$stmt->execute();
+
+$totalPerdidas = $stmt->get_result()->fetch_assoc()["total"];
+
+// Solicitudes
+
+$stmt = $conexion->prepare("
+SELECT COUNT(*) total
+FROM solicitudes
+WHERE id_usuario=?
+");
+
+$stmt->bind_param("i",$id_usuario);
+$stmt->execute();
+
+$totalSolicitudes = $stmt->get_result()->fetch_assoc()["total"];
+
+// Adopciones aprobadas
+
+$stmt = $conexion->prepare("
+SELECT COUNT(*) total
+FROM solicitudes
+WHERE id_usuario=?
+AND estado='Aprobada'
+");
+
+$stmt->bind_param("i",$id_usuario);
+$stmt->execute();
+
+$totalAdoptadas = $stmt->get_result()->fetch_assoc()["total"];
+
+/*=========================
+  ACTUALIZAR PERFIL
+=========================*/
 
 if($_SERVER["REQUEST_METHOD"]=="POST"){
 
@@ -45,16 +111,15 @@ if($_SERVER["REQUEST_METHOD"]=="POST"){
 
     }
 
-    $sql="
+    $stmt=$conexion->prepare("
     UPDATE usuarios
     SET
     nombre=?,
     telefono=?,
     ubicacion=?,
     foto=?
-    WHERE id_usuario=?";
-
-    $stmt=$conexion->prepare($sql);
+    WHERE id_usuario=?
+    ");
 
     $stmt->bind_param(
         "ssssi",
@@ -75,33 +140,22 @@ if($_SERVER["REQUEST_METHOD"]=="POST"){
 
     }
 
-    $stmt=$conexion->prepare("
-    SELECT *
-    FROM usuarios
-    WHERE id_usuario=?");
-
-    $stmt->bind_param("i",$id_usuario);
-    $stmt->execute();
-
-    $usuario=$stmt->get_result()->fetch_assoc();
-
 }
-
 ?>
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
 
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-    <title>PawMatch | Perfil</title>
+<title>PawMatch | Perfil</title>
 
-    <link rel="stylesheet" href="css/style.css">
-
-    <link rel="stylesheet" href="css/perfil.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/perfil.css">
 
 </head>
 
@@ -197,6 +251,58 @@ Cerrar sesión
 
 <main>
 
+<section class="perfil-cards">
+
+<div class="card">
+
+<h3>❤️ Adoptadas</h3>
+
+<h2>
+
+<?php echo $totalAdoptadas; ?>
+
+</h2>
+
+</div>
+
+<div class="card">
+
+<h3>🚨 Perdidas</h3>
+
+<h2>
+
+<?php echo $totalPerdidas; ?>
+
+</h2>
+
+</div>
+
+<div class="card">
+
+<h3>📋 Solicitudes</h3>
+
+<h2>
+
+<?php echo $totalSolicitudes; ?>
+
+</h2>
+
+</div>
+
+<div class="card">
+
+<h3>🐾 Registradas</h3>
+
+<h2>
+
+<?php echo $totalMascotas; ?>
+
+</h2>
+
+</div>
+
+</section>
+
 <section class="perfil-header">
 
 <div class="foto-perfil">
@@ -217,7 +323,13 @@ alt="Foto de perfil">
 
 <p>
 
-👤 <?php echo ucfirst(htmlspecialchars($usuario["tipo_usuario"])); ?>
+👤 <?php echo ucfirst($usuario["tipo_usuario"]); ?>
+
+</p>
+
+<p>
+
+📧 <?php echo htmlspecialchars($usuario["correo"]); ?>
 
 </p>
 
@@ -230,7 +342,6 @@ alt="Foto de perfil">
 </div>
 
 </section>
-
 <section class="informacion">
 
 <h2>
@@ -238,16 +349,6 @@ alt="Foto de perfil">
 Información personal
 
 </h2>
-
-<?php if($mensaje!=""){ ?>
-
-<p style="background:#d4edda;padding:12px;border-radius:8px;color:#155724;">
-
-<?php echo $mensaje; ?>
-
-</p>
-
-<?php } ?>
 
 <form
 id="formPerfil"
@@ -274,7 +375,8 @@ Nombre completo
 <input
 type="text"
 name="nombre"
-value="<?php echo htmlspecialchars($usuario["nombre"]); ?>">
+value="<?php echo htmlspecialchars($usuario["nombre"]); ?>"
+required>
 
 <label>
 
@@ -329,11 +431,12 @@ Guardar cambios
 </form>
 
 </section>
+
 <section class="mis-mascotas">
 
 <h2>
 
-Mis mascotas
+❤️ Mis mascotas adoptadas
 
 </h2>
 
@@ -341,17 +444,20 @@ Mis mascotas
 
 <?php
 
-$stmt = $conexion->prepare("
-SELECT *
-FROM mascotas
-WHERE id_usuario=?
-ORDER BY fecha_publicacion DESC
+$stmt=$conexion->prepare("
+SELECT m.*
+FROM solicitudes s
+INNER JOIN mascotas m
+ON s.id_mascota=m.id_mascota
+WHERE s.id_usuario=?
+AND s.estado='Aprobada'
+ORDER BY s.fecha DESC
 ");
 
 $stmt->bind_param("i",$id_usuario);
 $stmt->execute();
 
-$resultado = $stmt->get_result();
+$resultado=$stmt->get_result();
 
 if($resultado->num_rows>0){
 
@@ -361,31 +467,303 @@ while($m=$resultado->fetch_assoc()){
 
 <div class="card">
 
-<?php
-
-if(!empty($m["imagen"])){
-
-?>
+<?php if(!empty($m["imagen"])){ ?>
 
 <img
 src="img/mascotas/<?php echo htmlspecialchars($m["imagen"]); ?>"
 alt="<?php echo htmlspecialchars($m["nombre"]); ?>">
 
+<?php }else{ ?>
+
+<img
+src="img/mascotas/default.jpg"
+alt="Mascota">
+
+<?php } ?>
+
+<h3>
+
+<?php echo htmlspecialchars($m["nombre"]); ?>
+
+</h3>
+
+<p>
+
+🐾 <?php echo htmlspecialchars($m["especie"]); ?>
+
+</p>
+
+<p>
+
+<?php echo htmlspecialchars($m["raza"]); ?>
+
+</p>
+
+<p>
+
+<strong class="estado-adoptada">
+
+Adoptada
+
+</strong>
+
+</p>
+
+</div>
+
 <?php
+
+}
+
+}else{
+
+echo "<p>No tienes mascotas adoptadas.</p>";
+
+}
+
+?>
+
+</div>
+
+</section>
+<section class="mis-mascotas">
+
+<h2>
+
+🚨 Mis mascotas perdidas
+
+</h2>
+
+<div class="contenedor-tarjetas">
+
+<?php
+
+$stmt=$conexion->prepare("
+SELECT *
+FROM mascotas
+WHERE id_usuario=?
+AND estado='Perdida'
+ORDER BY fecha_publicacion DESC
+");
+
+$stmt->bind_param("i",$id_usuario);
+$stmt->execute();
+
+$resultado=$stmt->get_result();
+
+if($resultado->num_rows>0){
+
+while($m=$resultado->fetch_assoc()){
+
+?>
+
+<div class="card">
+
+<?php if(!empty($m["imagen"])){ ?>
+
+<img
+src="img/mascotas/<?php echo htmlspecialchars($m["imagen"]); ?>"
+alt="<?php echo htmlspecialchars($m["nombre"]); ?>">
+
+<?php }else{ ?>
+
+<img
+src="img/mascotas/default.jpg"
+alt="Mascota">
+
+<?php } ?>
+
+<h3>
+
+<?php echo htmlspecialchars($m["nombre"]); ?>
+
+</h3>
+
+<p>
+
+🐾 <?php echo htmlspecialchars($m["especie"]); ?>
+
+</p>
+
+<p>
+
+<?php echo htmlspecialchars($m["raza"]); ?>
+
+</p>
+
+<p>
+
+<strong class="estado-perdida">
+
+Perdida
+
+</strong>
+
+</p>
+
+</div>
+
+<?php
+
+}
 
 }else{
 
 ?>
 
-<img
-src="img/mascotas/default.jpg"
-alt="Mascota">
+<p>
+
+No tienes mascotas perdidas.
+
+</p>
 
 <?php
 
 }
 
 ?>
+
+</div>
+
+</section>
+
+<section class="actividad">
+
+<h2>
+
+📋 Mis solicitudes de adopción
+
+</h2>
+
+<ul>
+
+<?php
+
+$stmt=$conexion->prepare("
+SELECT
+m.nombre,
+s.estado
+FROM solicitudes s
+INNER JOIN mascotas m
+ON s.id_mascota=m.id_mascota
+WHERE s.id_usuario=?
+ORDER BY s.fecha DESC
+");
+
+$stmt->bind_param("i",$id_usuario);
+$stmt->execute();
+
+$resultado=$stmt->get_result();
+
+if($resultado->num_rows>0){
+
+while($s=$resultado->fetch_assoc()){
+
+?>
+
+<li>
+
+<strong>
+
+<?php echo htmlspecialchars($s["nombre"]); ?>
+
+</strong>
+
+-
+
+<?php
+
+switch($s["estado"]){
+
+case "Pendiente":
+echo "<span class='estado-pendiente'>🟡 Pendiente</span>";
+break;
+
+case "Aprobada":
+echo "<span class='estado-adoptada'>🟢 Aprobada</span>";
+break;
+
+case "Rechazada":
+echo "<span class='estado-perdida'>🔴 Rechazada</span>";
+break;
+
+default:
+echo htmlspecialchars($s["estado"]);
+
+}
+
+?>
+
+</li>
+
+<?php
+
+}
+
+}else{
+
+?>
+
+<li>
+
+No has realizado solicitudes.
+
+</li>
+
+<?php
+
+}
+
+?>
+
+</ul>
+
+</section>
+<section class="mis-mascotas">
+
+<h2>
+
+🐾 Mis mascotas registradas
+
+</h2>
+
+<div class="contenedor-tarjetas">
+
+<?php
+
+$stmt=$conexion->prepare("
+SELECT *
+FROM mascotas
+WHERE id_usuario=?
+ORDER BY fecha_publicacion DESC
+");
+
+$stmt->bind_param("i",$id_usuario);
+$stmt->execute();
+
+$resultado=$stmt->get_result();
+
+if($resultado->num_rows>0){
+
+while($m=$resultado->fetch_assoc()){
+
+?>
+
+<div class="card">
+
+<?php if(!empty($m["imagen"])){ ?>
+
+<img
+src="img/mascotas/<?php echo htmlspecialchars($m["imagen"]); ?>"
+alt="<?php echo htmlspecialchars($m["nombre"]); ?>">
+
+<?php }else{ ?>
+
+<img
+src="img/mascotas/default.jpg"
+alt="Mascota">
+
+<?php } ?>
 
 <h3>
 
@@ -408,11 +786,42 @@ alt="Mascota">
 <p>
 
 Estado:
-<strong>
 
-<?php echo htmlspecialchars($m["estado"]); ?>
+<?php
 
-</strong>
+switch($m["estado"]){
+
+case "Disponible":
+
+echo "<strong class='estado-disponible'>Disponible</strong>";
+
+break;
+
+case "Perdida":
+
+echo "<strong class='estado-perdida'>Perdida</strong>";
+
+break;
+
+case "Encontrada":
+
+echo "<strong class='estado-encontrada'>Encontrada</strong>";
+
+break;
+
+case "Adoptada":
+
+echo "<strong class='estado-adoptada'>Adoptada</strong>";
+
+break;
+
+default:
+
+echo "<strong>".htmlspecialchars($m["estado"])."</strong>";
+
+}
+
+?>
 
 </p>
 
@@ -439,48 +848,6 @@ Todavía no has registrado mascotas.
 ?>
 
 </div>
-
-</section>
-
-<section class="actividad">
-
-<h2>
-
-Información de la cuenta
-
-</h2>
-
-<ul>
-
-<li>
-
-📧
-<?php echo htmlspecialchars($usuario["correo"]); ?>
-
-</li>
-
-<li>
-
-📱
-<?php echo htmlspecialchars($usuario["telefono"]); ?>
-
-</li>
-
-<li>
-
-📍
-<?php echo htmlspecialchars($usuario["ubicacion"]); ?>
-
-</li>
-
-<li>
-
-👤
-<?php echo ucfirst(htmlspecialchars($usuario["tipo_usuario"])); ?>
-
-</li>
-
-</ul>
 
 </section>
 

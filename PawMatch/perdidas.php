@@ -3,45 +3,45 @@
 include("config/verificar_sesion.php");
 include("config/conexion.php");
 
-$mensaje = "";
+$mensaje="";
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if($_SERVER["REQUEST_METHOD"]=="POST"){
 
-    $nombre = trim($_POST["nombre"]);
-    $especie = $_POST["tipo"];
-    $raza = trim($_POST["raza"]);
-    $edad = trim($_POST["edad"]);
-    $sexo = $_POST["sexo"];
-    $descripcion = trim($_POST["descripcion"]);
-    $ubicacion = trim($_POST["ubicacion"]);
-    $fecha_perdida = $_POST["fecha"];
-    $id_usuario = $_SESSION["id_usuario"];
+    $nombre=trim($_POST["nombre"]);
+    $especie=$_POST["tipo"];
+    $raza=trim($_POST["raza"]);
+    $edad=trim($_POST["edad"]);
+    $sexo=$_POST["sexo"];
+    $descripcion=trim($_POST["descripcion"]);
+    $ubicacion=trim($_POST["ubicacion"]);
+    $fecha_perdida=$_POST["fecha"];
 
-    $imagen = "";
+    $id_usuario=$_SESSION["id_usuario"];
 
-    if (isset($_FILES["imagen"]) && $_FILES["imagen"]["error"] == 0) {
+    $imagen="";
 
-        $carpeta = "img/mascotas/";
+    if(isset($_FILES["imagen"]) && $_FILES["imagen"]["error"]==0){
 
-        if (!is_dir($carpeta)) {
-            mkdir($carpeta, 0777, true);
+        $carpeta="img/mascotas/";
+
+        if(!is_dir($carpeta)){
+            mkdir($carpeta,0777,true);
         }
 
-        $extension = strtolower(
-            pathinfo($_FILES["imagen"]["name"], PATHINFO_EXTENSION)
-        );
+        $extension=strtolower(pathinfo($_FILES["imagen"]["name"],PATHINFO_EXTENSION));
 
-        $imagen = time() . "_" . uniqid() . "." . $extension;
+        $imagen=time()."_".uniqid().".".$extension;
 
         move_uploaded_file(
             $_FILES["imagen"]["tmp_name"],
-            $carpeta . $imagen
+            $carpeta.$imagen
         );
+
     }
 
-    $estado = "Perdida";
+    $estado="Perdida";
 
-    $sql = "INSERT INTO mascotas
+    $sql="INSERT INTO mascotas
     (
         nombre,
         especie,
@@ -58,10 +58,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     )
     VALUES
     (
-        ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), ?
+        ?,?,?,?,?,?,?,?,?,?,NOW(),?
     )";
 
-    $stmt = $conexion->prepare($sql);
+    $stmt=$conexion->prepare($sql);
 
     $stmt->bind_param(
         "ssssssssssi",
@@ -78,15 +78,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $id_usuario
     );
 
-    if ($stmt->execute()) {
+    if($stmt->execute()){
 
-        // Evita duplicar registros al actualizar la página
         header("Location: perdidas.php?ok=1");
         exit();
 
-    } else {
+    }else{
 
-        $mensaje = "Error al registrar la mascota.";
+        $mensaje="Error al registrar la mascota.";
 
     }
 
@@ -97,15 +96,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <head>
 
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-    <title>PawMatch | Mascotas Perdidas</title>
+<title>PawMatch | Mascotas Perdidas</title>
 
-    <link rel="stylesheet" href="css/style.css">
-
-    <link rel="stylesheet" href="css/perdidas.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/perdidas.css">
 
 </head>
 
@@ -113,89 +112,33 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <header>
 
-    <nav class="navbar">
+<nav class="navbar">
 
-        <div class="logo">
+<div class="logo">
 
-            🐾 PawMatch
+🐾 PawMatch
 
-        </div>
+</div>
 
-        <ul class="menu">
+<ul class="menu">
 
-            <li>
+<li><a href="dashboard.php">Inicio</a></li>
 
-                <a href="dashboard.php">
+<li><a class="activo" href="perdidas.php">Perdidas</a></li>
 
-                    Inicio
+<li><a href="encontradas.php">Encontradas</a></li>
 
-                </a>
+<li><a href="adopciones.php">Adopciones</a></li>
 
-            </li>
+<li><a href="compatibilidad.php">Compatibilidad</a></li>
 
-            <li>
+<li><a href="perfil.php">Perfil</a></li>
 
-                <a class="activo" href="perdidas.php">
+<li><a href="logout.php">Cerrar sesión</a></li>
 
-                    Perdidas
+</ul>
 
-                </a>
-
-            </li>
-
-            <li>
-
-                <a href="encontradas.php">
-
-                    Encontradas
-
-                </a>
-
-            </li>
-
-            <li>
-
-                <a href="adopciones.php">
-
-                    Adopciones
-
-                </a>
-
-            </li>
-
-            <li>
-
-                <a href="compatibilidad.php">
-
-                    Compatibilidad
-
-                </a>
-
-            </li>
-
-            <li>
-
-                <a href="perfil.php">
-
-                    Perfil
-
-                </a>
-
-            </li>
-
-            <li>
-
-                <a href="logout.php">
-
-                    Cerrar sesión
-
-                </a>
-
-            </li>
-
-        </ul>
-
-    </nav>
+</nav>
 
 </header>
 
@@ -203,19 +146,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <section class="perdidas-header">
 
-    <h1>
+<h1>
 
-        🚨 Reportar Mascota Perdida
+🚨 Mascotas Perdidas
 
-    </h1>
+</h1>
 
-    <p>
+<p>
 
-        Ayuda a encontrar una mascota compartiendo información importante.
+Consulta los reportes y ayuda a reunir las mascotas con sus familias.
 
-    </p>
+</p>
 
 </section>
+
+<?php
+
+if(
+$_SESSION["tipo_usuario"]!="administrador" &&
+$_SESSION["tipo_usuario"]!="rescatista"
+){
+
+?>
 
 <section class="formulario-perdida">
 
@@ -227,14 +179,9 @@ Registrar pérdida
 
 <?php if(isset($_GET["ok"])){ ?>
 
-<div
-style="background:#d4edda;
-color:#155724;
-padding:15px;
-border-radius:10px;
-margin-bottom:20px;">
+<div style="background:#d4edda;color:#155724;padding:15px;border-radius:10px;margin-bottom:20px;">
 
-Mascota registrada correctamente.
+✅ Mascota registrada correctamente.
 
 </div>
 
@@ -242,12 +189,7 @@ Mascota registrada correctamente.
 
 <?php if($mensaje!=""){ ?>
 
-<div
-style="background:#f8d7da;
-color:#721c24;
-padding:15px;
-border-radius:10px;
-margin-bottom:20px;">
+<div style="background:#f8d7da;color:#721c24;padding:15px;border-radius:10px;margin-bottom:20px;">
 
 <?php echo $mensaje; ?>
 
@@ -255,138 +197,56 @@ margin-bottom:20px;">
 
 <?php } ?>
 
-<form
-method="POST"
-enctype="multipart/form-data">
+<form method="POST" enctype="multipart/form-data">
 
-<label>
+<label>Nombre de la mascota</label>
 
-Nombre de la mascota
+<input type="text" name="nombre" required>
 
-</label>
+<label>Tipo de animal</label>
 
-<input
-type="text"
-name="nombre"
-required>
+<select name="tipo">
 
-<label>
-
-Tipo de animal
-
-</label>
-
-<select
-name="tipo">
-
-<option value="Perro">
-
-Perro
-
-</option>
-
-<option value="Gato">
-
-Gato
-
-</option>
-
-<option value="Otro">
-
-Otro
-
-</option>
+<option value="Perro">Perro</option>
+<option value="Gato">Gato</option>
+<option value="Otro">Otro</option>
 
 </select>
 
-<label>
+<label>Raza</label>
 
-Raza
+<input type="text" name="raza">
 
-</label>
+<label>Edad</label>
 
-<input
-type="text"
-name="raza">
+<input type="text" name="edad">
 
-<label>
+<label>Sexo</label>
 
-Edad
+<select name="sexo">
 
-</label>
-
-<input
-type="text"
-name="edad">
-
-<label>
-
-Sexo
-
-</label>
-
-<select
-name="sexo">
-
-<option value="Macho">
-
-Macho
-
-</option>
-
-<option value="Hembra">
-
-Hembra
-
-</option>
+<option value="Macho">Macho</option>
+<option value="Hembra">Hembra</option>
 
 </select>
 
-<label>
+<label>Fecha de pérdida</label>
 
-Fecha de pérdida
+<input type="date" name="fecha" required>
 
-</label>
+<label>Última ubicación conocida</label>
 
-<input
-type="date"
-name="fecha"
-required>
+<input type="text" name="ubicacion" required>
 
-<label>
+<label>Descripción</label>
 
-Última ubicación conocida
+<textarea name="descripcion" rows="5"></textarea>
 
-</label>
+<label>Fotografía</label>
 
-<input
-type="text"
-name="ubicacion"
-required>
+<input type="file" name="imagen" accept="image/*">
 
-<label>
-
-Descripción
-
-</label>
-
-<textarea
-name="descripcion"
-rows="5"></textarea>
-
-<label>
-
-Fotografía
-
-</label>
-
-<input
-type="file"
-name="imagen"
-accept="image/*">
-
-<button
-type="submit">
+<button type="submit">
 
 Registrar mascota perdida
 
@@ -395,6 +255,30 @@ Registrar mascota perdida
 </form>
 
 </section>
+
+<?php
+
+}else{
+
+?>
+
+<div style="width:90%;margin:20px auto;display:flex;justify-content:flex-end;">
+
+<a
+href="registrar_encontrada.php"
+class="btn">
+
+➕ Registrar mascota encontrada
+
+</a>
+
+</div>
+
+<?php
+
+}
+
+?>
 <section class="lista-perdidas">
 
 <h2>
@@ -407,7 +291,7 @@ Mascotas reportadas como perdidas
 
 <?php
 
-$sql = "
+$sql="
 SELECT
 m.*,
 u.nombre AS usuario
@@ -415,13 +299,14 @@ FROM mascotas m
 INNER JOIN usuarios u
 ON m.id_usuario=u.id_usuario
 WHERE m.estado='Perdida'
-ORDER BY m.fecha_publicacion DESC";
+ORDER BY m.fecha_publicacion DESC
+";
 
-$resultado = $conexion->query($sql);
+$resultado=$conexion->query($sql);
 
-if($resultado->num_rows > 0){
+if($resultado->num_rows>0){
 
-while($fila = $resultado->fetch_assoc()){
+while($fila=$resultado->fetch_assoc()){
 
 ?>
 
@@ -430,8 +315,8 @@ while($fila = $resultado->fetch_assoc()){
 <?php if(!empty($fila["imagen"])){ ?>
 
 <img
-src="img/mascotas/<?php echo $fila["imagen"]; ?>"
-alt="<?php echo $fila["nombre"]; ?>">
+src="img/mascotas/<?php echo htmlspecialchars($fila["imagen"]); ?>"
+alt="<?php echo htmlspecialchars($fila["nombre"]); ?>">
 
 <?php }else{ ?>
 
@@ -443,57 +328,84 @@ alt="Mascota">
 
 <h3>
 
-<?php echo $fila["nombre"]; ?>
+<?php echo htmlspecialchars($fila["nombre"]); ?>
 
 </h3>
 
 <p>
 
 🐾
+<strong>Especie:</strong>
 
-<?php echo $fila["especie"]; ?>
+<?php echo htmlspecialchars($fila["especie"]); ?>
 
-<?php echo $fila["raza"]; ?>
+</p>
+
+<p>
+
+🐶
+<strong>Raza:</strong>
+
+<?php echo htmlspecialchars($fila["raza"]); ?>
 
 </p>
 
 <p>
 
 📍
+<strong>Ubicación:</strong>
 
-<?php echo $fila["ubicacion"]; ?>
+<?php echo htmlspecialchars($fila["ubicacion"]); ?>
 
 </p>
 
 <p>
 
 📅
+<strong>Fecha:</strong>
 
-<?php echo $fila["fecha_perdida"]; ?>
-
-</p>
-
-<p>
-
-👤 Publicado por:
-
-<strong>
-
-<?php echo $fila["usuario"]; ?>
-
-</strong>
+<?php echo htmlspecialchars($fila["fecha_perdida"]); ?>
 
 </p>
 
 <p>
 
-<?php echo $fila["descripcion"]; ?>
+👤
+<strong>Publicado por:</strong>
+
+<?php echo htmlspecialchars($fila["usuario"]); ?>
 
 </p>
 
-<?php if($fila["id_usuario"] == $_SESSION["id_usuario"]){ ?>
+<p>
 
-<div style="margin-top:15px;display:flex;gap:10px;flex-wrap:wrap;">
+<?php echo nl2br(htmlspecialchars($fila["descripcion"])); ?>
+
+</p>
+
+<span class="estado perdida">
+
+<?php echo htmlspecialchars($fila["estado"]); ?>
+
+</span>
+
+<?php
+
+$puedeAdministrar = (
+
+    $fila["id_usuario"] == $_SESSION["id_usuario"] ||
+
+    $_SESSION["tipo_usuario"]=="administrador" ||
+
+    $_SESSION["tipo_usuario"]=="rescatista"
+
+);
+
+if($puedeAdministrar){
+
+?>
+
+<div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
 
 <a
 href="editar_perdida.php?id=<?php echo $fila["id_mascota"]; ?>"
@@ -506,7 +418,7 @@ class="btn">
 <a
 href="eliminar_perdida.php?id=<?php echo $fila["id_mascota"]; ?>"
 class="btn"
-onclick="return confirm('¿Eliminar este reporte?');">
+onclick="return confirm('¿Desea eliminar este reporte?');">
 
 🗑️ Eliminar
 
@@ -514,7 +426,8 @@ onclick="return confirm('¿Eliminar este reporte?');">
 
 <a
 href="marcar_encontrada.php?id=<?php echo $fila["id_mascota"]; ?>"
-class="btn">
+class="btn"
+onclick="return confirm('¿Marcar esta mascota como encontrada?');">
 
 ✅ Marcar encontrada
 
@@ -522,19 +435,37 @@ class="btn">
 
 </div>
 
-<p style="margin-top:10px;color:#2E8B57;font-weight:bold;">
+<?php
+
+if($fila["id_usuario"]==$_SESSION["id_usuario"]){
+
+?>
+
+<p style="margin-top:12px;color:#2E8B57;font-weight:bold;">
 
 Este es tu reporte.
 
 </p>
 
-<?php } ?>
+<?php
 
-<span class="estado perdida">
+}else{
 
-<?php echo $fila["estado"]; ?>
+?>
 
-</span>
+<p style="margin-top:12px;color:#0d6efd;font-weight:bold;">
+
+Administrado por <?php echo ucfirst($_SESSION["tipo_usuario"]); ?>.
+
+</p>
+
+<?php
+
+}
+
+}
+
+?>
 
 </div>
 
@@ -546,7 +477,7 @@ Este es tu reporte.
 
 ?>
 
-<p>
+<p style="text-align:center;">
 
 No hay mascotas reportadas como perdidas.
 
@@ -561,19 +492,3 @@ No hay mascotas reportadas como perdidas.
 </div>
 
 </section>
-
-</main>
-
-<footer>
-
-<p>
-
-© 2026 PawMatch | Ayudando a reunir mascotas con sus familias
-
-</p>
-
-</footer>
-
-</body>
-
-</html>

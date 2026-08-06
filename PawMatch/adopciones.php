@@ -5,19 +5,27 @@ include("config/conexion.php");
 
 ?>
 <!DOCTYPE html>
+
 <html lang="es">
 
 <head>
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
 
-    <title>Centro de Adopciones | PawMatch</title>
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="css/dashboard.css">
+<title>
 
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+Centro de Adopciones | PawMatch
+
+</title>
+
+<link rel="stylesheet"
+href="css/dashboard.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
 </head>
 
@@ -25,371 +33,533 @@ include("config/conexion.php");
 
 <div class="dashboard">
 
-    <aside class="sidebar">
+<aside class="sidebar">
 
-        <h2>
+<h2>
 
-            <i class="fa-solid fa-paw"></i>
+<i class="fa-solid fa-paw"></i>
 
-            PawMatch
+PawMatch
 
-        </h2>
+</h2>
 
-        <ul>
+<ul>
 
-            <li>
+<li>
 
-                <a href="dashboard.php">
+<a href="dashboard.php">
 
-                    <i class="fa-solid fa-house"></i>
+<i class="fa-solid fa-house"></i>
 
-                    Dashboard
+Dashboard
 
-                </a>
+</a>
 
-            </li>
+</li>
 
-            <li>
+<li>
 
-                <a href="perdidas.php">
+<a href="perdidas.php">
 
-                    <i class="fa-solid fa-triangle-exclamation"></i>
+<i class="fa-solid fa-triangle-exclamation"></i>
 
-                    Perdidas
+Perdidas
 
-                </a>
+</a>
 
-            </li>
+</li>
 
-            <li>
+<li>
 
-                <a href="encontradas.php">
+<a href="encontradas.php">
 
-                    <i class="fa-solid fa-location-dot"></i>
+<i class="fa-solid fa-location-dot"></i>
 
-                    Encontradas
+Encontradas
 
-                </a>
+</a>
 
-            </li>
+</li>
 
-            <li>
+<li>
 
-                <a href="adopciones.php" class="activo">
+<a class="activo"
+href="adopciones.php">
 
-                    <i class="fa-solid fa-heart"></i>
+<i class="fa-solid fa-heart"></i>
 
-                    Adopciones
+Adopciones
 
-                </a>
+</a>
 
-            </li>
+</li>
 
-            <li>
+<li>
 
-                <a href="compatibilidad.php">
+<a href="compatibilidad.php">
 
-                    <i class="fa-solid fa-handshake"></i>
+<i class="fa-solid fa-handshake"></i>
 
-                    Compatibilidad
+Compatibilidad
 
-                </a>
+</a>
 
-            </li>
+</li>
 
-            <li>
+<li>
 
-                <a href="historia.php">
+<a href="historia.php">
 
-                    <i class="fa-solid fa-clock-rotate-left"></i>
+<i class="fa-solid fa-clock-rotate-left"></i>
 
-                    Historial
+Historial
 
-                </a>
+</a>
 
-            </li>
+</li>
 
-            <li>
+<li>
 
-                <a href="perfil.php">
+<a href="perfil.php">
 
-                    <i class="fa-solid fa-user"></i>
+<i class="fa-solid fa-user"></i>
 
-                    Perfil
+Perfil
 
-                </a>
+</a>
 
-            </li>
+</li>
 
-            <?php if($_SESSION["tipo_usuario"]=="administrador"){ ?>
+<?php if($_SESSION["tipo_usuario"]=="administrador"){ ?>
 
-            <li>
+<li>
 
-                <a href="admin.php">
+<a href="admin.php">
 
-                    <i class="fa-solid fa-user-shield"></i>
+<i class="fa-solid fa-user-shield"></i>
 
-                    Administración
+Administración
 
-                </a>
+</a>
 
-            </li>
+</li>
 
-            <?php } ?>
+<?php } ?>
 
-            <li>
+<li>
 
-                <a href="logout.php">
+<a href="logout.php">
 
-                    <i class="fa-solid fa-right-from-bracket"></i>
+<i class="fa-solid fa-right-from-bracket"></i>
 
-                    Cerrar sesión
+Cerrar sesión
 
-                </a>
+</a>
 
-            </li>
+</li>
 
-        </ul>
+</ul>
 
-    </aside>
+</aside>
 
-    <main class="main">
+<main class="main">
 
-        <h1>
+<h1>
 
-            Centro de Adopciones
+Centro de Adopciones
 
-        </h1>
-
-        <div class="cards">
-
-            <div class="card">
-
-                <i class="fa-solid fa-heart"></i>
-
-                <h3>Mascotas Disponibles</h3>
-
-                <h2>
-
-                <?php
-
-                $r=$conexion->query("SELECT COUNT(*) total
-                                     FROM mascotas
-                                     WHERE estado='Disponible'");
-
-                echo $r->fetch_assoc()["total"];
-
-                ?>
-
-                </h2>
-
-            </div>
-
-            <div class="card">
-
-                <i class="fa-solid fa-house"></i>
-
-                <h3>Adoptadas</h3>
-
-                <h2>
-
-                <?php
-
-                $r=$conexion->query("SELECT COUNT(*) total
-                                     FROM mascotas
-                                     WHERE estado='Adoptada'");
-
-                echo $r->fetch_assoc()["total"];
-
-                ?>
-
-                </h2>
-
-            </div>
-
-            <div class="card">
-
-                <i class="fa-solid fa-file-signature"></i>
-
-                <h3>Solicitudes</h3>
-
-                <h2>
-
-                <?php
-
-                $r=$conexion->query("SELECT COUNT(*) total
-                                     FROM solicitudes");
-
-                echo $r->fetch_assoc()["total"];
-
-                ?>
-
-                </h2>
-
-            </div>
-
-        </div>
-
-        <div class="botones">
-
-        <?php
-        if(
-        $_SESSION["tipo_usuario"]=="administrador" ||
-        $_SESSION["tipo_usuario"]=="rescatista"
-        ){
-        ?>
-
-            <button
-            class="btn"
-            onclick="location.href='registrar_adopcion.php'">
-
-                Registrar mascota
-
-            </button>
-
-        <?php } ?>
-
-            <button
-            class="btn"
-            onclick="location.reload()">
-
-                Actualizar
-
-            </button>
-
-        </div>
-
-        <section class="tabla">
-
-            <table>
-
-                <thead>
-
-                    <tr>
-
-                        <th>Foto</th>
-                        <th>Nombre</th>
-                        <th>Especie</th>
-                        <th>Raza</th>
-                        <th>Edad</th>
-                        <th>Estado</th>
-                        <th>Acción</th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-                    <?php
-
-$sql = "SELECT *
-        FROM mascotas
-        WHERE estado='Disponible'
-        ORDER BY fecha_publicacion DESC";
-
-$resultado = $conexion->query($sql);
-
-if($resultado->num_rows > 0){
-
-    while($fila = $resultado->fetch_assoc()){
-
-?>
-
-<tr>
-
-    <td>
-
-        <?php if($fila["imagen"]!=""){ ?>
-
-            <img
-            src="img/mascotas/<?php echo $fila["imagen"]; ?>"
-            width="90"
-            style="border-radius:10px;">
-
-        <?php }else{ ?>
-
-            Sin imagen
-
-        <?php } ?>
-
-    </td>
-
-    <td>
-
-        <?php echo $fila["nombre"]; ?>
-
-    </td>
-
-    <td>
-
-        <?php echo $fila["especie"]; ?>
-
-    </td>
-
-    <td>
-
-        <?php echo $fila["raza"]; ?>
-
-    </td>
-
-    <td>
-
-        <?php echo $fila["edad"]; ?>
-
-    </td>
-
-    <td>
-
-        <span class="estado adopcion">
-
-            <?php echo $fila["estado"]; ?>
-
-        </span>
-
-    </td>
-
-    <td>
-
-    <?php if($_SESSION["tipo_usuario"]=="adoptante"){ ?>
-
-        <form
-        action="solicitar_adopcion.php"
-        method="POST">
-
-            <input
-            type="hidden"
-            name="id_mascota"
-            value="<?php echo $fila["id_mascota"]; ?>">
-
-            <button
-            class="btn"
-            type="submit">
-
-                Solicitar adopción
-
-            </button>
-
-        </form>
-
-    <?php }else{ ?>
-
-        <button
-        class="btn"
-        onclick="location.href='registrar_adopcion.php?id=<?php echo $fila["id_mascota"]; ?>'">
-
-            Editar
-
-        </button>
-
-    <?php } ?>
-
-    </td>
-
-</tr>
+</h1>
 
 <?php
 
-    }
+if(isset($_GET["mensaje"])){
+
+if($_GET["mensaje"]=="enviada"){
+
+echo "<div style='background:#d4edda;color:#155724;padding:15px;border-radius:10px;margin-bottom:20px;'>
+
+✅ Solicitud enviada correctamente.
+
+</div>";
+
+}
+
+if($_GET["mensaje"]=="existe"){
+
+echo "<div style='background:#fff3cd;color:#856404;padding:15px;border-radius:10px;margin-bottom:20px;'>
+
+⚠ Ya tienes una solicitud pendiente para esta mascota.
+
+</div>";
+
+}
+
+if($_GET["mensaje"]=="error"){
+
+echo "<div style='background:#f8d7da;color:#721c24;padding:15px;border-radius:10px;margin-bottom:20px;'>
+
+❌ Ocurrió un error.
+
+</div>";
+
+}
+
+}
+
+?>
+<div class="cards">
+
+<div class="card">
+
+<i class="fa-solid fa-heart"></i>
+
+<h3>
+
+Mascotas Disponibles
+
+</h3>
+
+<h2>
+
+<?php
+
+$r=$conexion->query("
+SELECT COUNT(*) total
+FROM mascotas
+WHERE estado='Disponible'
+");
+
+echo $r->fetch_assoc()["total"];
+
+?>
+
+</h2>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-house"></i>
+
+<h3>
+
+Adoptadas
+
+</h3>
+
+<h2>
+
+<?php
+
+$r=$conexion->query("
+SELECT COUNT(*) total
+FROM mascotas
+WHERE estado='Adoptada'
+");
+
+echo $r->fetch_assoc()["total"];
+
+?>
+
+</h2>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-file-signature"></i>
+
+<h3>
+
+Solicitudes
+
+</h3>
+
+<h2>
+
+<?php
+
+if($_SESSION["tipo_usuario"]=="adoptante"){
+
+$stmt=$conexion->prepare("
+SELECT COUNT(*) total
+FROM solicitudes
+WHERE id_usuario=?
+");
+
+$stmt->bind_param("i",$_SESSION["id_usuario"]);
+$stmt->execute();
+
+echo $stmt->get_result()->fetch_assoc()["total"];
+
+}else{
+
+$r=$conexion->query("
+SELECT COUNT(*) total
+FROM solicitudes
+");
+
+echo $r->fetch_assoc()["total"];
+
+}
+
+?>
+
+</h2>
+
+</div>
+
+</div>
+
+<div class="botones">
+
+<?php
+
+if(
+$_SESSION["tipo_usuario"]=="administrador" ||
+$_SESSION["tipo_usuario"]=="rescatista"
+){
+
+?>
+
+<button
+class="btn"
+onclick="location.href='registrar_adopcion.php'">
+
+Registrar mascota
+
+</button>
+
+<?php
+
+}
+
+?>
+
+<button
+class="btn"
+onclick="location.href='adopciones.php'">
+
+Actualizar
+
+</button>
+
+</div>
+
+<section class="tabla">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Foto</th>
+<th>Nombre</th>
+<th>Especie</th>
+<th>Raza</th>
+<th>Edad</th>
+<th>Estado</th>
+<th>Acción</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<?php
+
+$sql="
+SELECT *
+FROM mascotas
+WHERE estado='Disponible'
+ORDER BY fecha_publicacion DESC
+";
+
+$resultado=$conexion->query($sql);
+
+if($resultado->num_rows>0){
+
+while($fila=$resultado->fetch_assoc()){
+
+?>
+<tr>
+
+<td>
+
+<?php if(!empty($fila["imagen"])){ ?>
+
+<img
+src="img/mascotas/<?php echo $fila["imagen"]; ?>"
+width="90"
+height="90"
+style="border-radius:10px;object-fit:cover;">
+
+<?php }else{ ?>
+
+Sin imagen
+
+<?php } ?>
+
+</td>
+
+<td>
+
+<?php echo $fila["nombre"]; ?>
+
+</td>
+
+<td>
+
+<?php echo $fila["especie"]; ?>
+
+</td>
+
+<td>
+
+<?php echo $fila["raza"]; ?>
+
+</td>
+
+<td>
+
+<?php echo $fila["edad"]; ?>
+
+</td>
+
+<td>
+
+<span class="estado adopcion">
+
+<?php echo $fila["estado"]; ?>
+
+</span>
+
+</td>
+
+<td>
+
+<?php
+
+if($_SESSION["tipo_usuario"]=="adoptante"){
+
+$consulta=$conexion->prepare("
+SELECT estado
+FROM solicitudes
+WHERE id_usuario=?
+AND id_mascota=?
+ORDER BY id_solicitud DESC
+LIMIT 1
+");
+
+$consulta->bind_param(
+"ii",
+$_SESSION["id_usuario"],
+$fila["id_mascota"]
+);
+
+$consulta->execute();
+
+$resultadoSolicitud=$consulta->get_result();
+
+if($resultadoSolicitud->num_rows>0){
+
+$solicitud=$resultadoSolicitud->fetch_assoc();
+
+if($solicitud["estado"]=="Pendiente"){
+
+?>
+
+<button
+class="btn"
+disabled
+style="background:#888;cursor:not-allowed;">
+
+Solicitud enviada
+
+</button>
+
+<?php
+
+}else{
+
+?>
+
+<form
+action="solicitar_adopcion.php"
+method="POST">
+
+<input
+type="hidden"
+name="id_mascota"
+value="<?php echo $fila["id_mascota"]; ?>">
+
+<button
+class="btn"
+type="submit">
+
+Volver a solicitar
+
+</button>
+
+</form>
+
+<?php
+
+}
+
+}else{
+
+?>
+
+<form
+action="solicitar_adopcion.php"
+method="POST">
+
+<input
+type="hidden"
+name="id_mascota"
+value="<?php echo $fila["id_mascota"]; ?>">
+
+<button
+class="btn"
+type="submit">
+
+Solicitar adopción
+
+</button>
+
+</form>
+
+<?php
+
+}
+
+}else{
+
+?>
+
+<button
+class="btn"
+onclick="location.href='registrar_adopcion.php?id=<?php echo $fila["id_mascota"]; ?>'">
+
+Editar
+
+</button>
+
+<?php
+
+}
+
+?>
+
+</td>
+
+</tr>
+<?php
+
+}
 
 }else{
 
@@ -397,11 +567,11 @@ if($resultado->num_rows > 0){
 
 <tr>
 
-    <td colspan="7" style="text-align:center;padding:25px;">
+<td colspan="7" style="text-align:center;padding:30px;">
 
-        No hay mascotas disponibles para adopción.
+No hay mascotas disponibles para adopción.
 
-    </td>
+</td>
 
 </tr>
 
@@ -411,13 +581,13 @@ if($resultado->num_rows > 0){
 
 ?>
 
-                </tbody>
+</tbody>
 
-            </table>
+</table>
 
-        </section>
+</section>
 
-    </main>
+</main>
 
 </div>
 
